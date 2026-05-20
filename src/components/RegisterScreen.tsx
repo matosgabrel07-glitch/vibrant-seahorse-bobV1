@@ -439,7 +439,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={password}
                       onChange={(e) => handlePasswordChange(e.target.value)}
                       placeholder="Crie uma senha de 6 números"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all font-mono tracking-widest"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                     {isPasswordValid && !strength.label.includes('Óbvia') && (
