@@ -16,7 +16,10 @@ import {
   Lock,
   Check,
   Lightbulb,
-  ShieldAlert
+  ShieldAlert,
+  Sun,
+  EyeOff,
+  Smile
 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { UserProfile } from '@/utils/mockData';
@@ -579,12 +582,49 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 Tire uma selfie ou envie uma foto nítida do seu rosto para realizar a validação biométrica de segurança.
               </p>
 
-              {/* Simulated Camera Scanner */}
+              {/* Biometric Requirements Panel */}
+              <div className="bg-[#0E1E1B] border border-purple-500/10 rounded-2xl p-4 space-y-2.5">
+                <h4 className="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+                  <ShieldCheck size={14} />
+                  Requisitos para validação biométrica:
+                </h4>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="bg-[#05120F] p-2.5 rounded-xl border border-white/5 flex flex-col items-center gap-1">
+                    <Sun size={14} className="text-amber-400" />
+                    <span className="text-[9px] text-gray-400 font-bold">Boa Luz</span>
+                  </div>
+                  <div className="bg-[#05120F] p-2.5 rounded-xl border border-white/5 flex flex-col items-center gap-1">
+                    <EyeOff size={14} className="text-purple-400" />
+                    <span className="text-[9px] text-gray-400 font-bold">Sem Óculos</span>
+                  </div>
+                  <div className="bg-[#05120F] p-2.5 rounded-xl border border-white/5 flex flex-col items-center gap-1">
+                    <Smile size={14} className="text-[#00F2C9]" />
+                    <span className="text-[9px] text-gray-400 font-bold">Rosto Visível</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Simulated Camera Scanner with Face Silhouette Guide */}
               <div className="relative w-full max-w-[280px] h-[280px] mx-auto rounded-full border-4 border-white/10 overflow-hidden bg-[#05120F] flex items-center justify-center">
+                {/* Biometric Scanning Laser Line */}
                 {isScanning && (
-                  <div className="absolute inset-x-0 h-1 bg-[#00F2C9] shadow-[0_0_15px_#00F2C9] animate-pulse top-0" style={{
+                  <div className="absolute inset-x-0 h-1 bg-[#00F2C9] shadow-[0_0_15px_#00F2C9] animate-pulse top-0 z-20" style={{
                     animation: 'scan 2s infinite ease-in-out'
                   }}></div>
+                )}
+
+                {/* High-tech Face Silhouette Guide Overlay */}
+                {!selfie && (
+                  <div className="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none z-10">
+                    <svg className="w-48 h-48 text-[#00F2C9]" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3">
+                      {/* Oval Face Outline */}
+                      <ellipse cx="50" cy="45" rx="25" ry="35" />
+                      {/* Eye alignment line */}
+                      <line x1="25" y1="40" x2="75" y2="40" />
+                      {/* Center alignment crosshair */}
+                      <path d="M 50 10 L 50 80 M 15 45 L 85 45" strokeWidth="0.5" opacity="0.5" />
+                    </svg>
+                  </div>
                 )}
 
                 {selfie ? (
