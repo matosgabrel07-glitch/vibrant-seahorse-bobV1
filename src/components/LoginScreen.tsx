@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, Sparkles, Flame } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, Sparkles, Flame, UserPlus } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 
 interface LoginScreenProps {
   onLoginSuccess: () => void;
+  onGoToRegister: () => void;
 }
 
-const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
+const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegister }) => {
   const [email, setEmail] = useState('demo@novapay.com');
   const [password, setPassword] = useState('123456');
   const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +26,24 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
 
     // Simulate network request
     setTimeout(() => {
+      // Check if credentials match demo or newly registered user in localStorage
+      const storedState = localStorage.getItem('novapay_state');
+      let authorized = false;
+
       if (email === 'demo@novapay.com' && password === '123456') {
+        authorized = true;
+      } else if (storedState) {
+        try {
+          const parsed = JSON.parse(storedState);
+          if (parsed.user.email === email && password === '123456') {
+            authorized = true;
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      if (authorized) {
         showSuccess('Acesso autorizado! Bem-vindo ao NovaPay.');
         onLoginSuccess();
       } else {
@@ -129,6 +147,17 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             </button>
           </form>
 
+          {/* Create Account Button */}
+          <div className="mt-4 pt-4 border-t border-white/5 text-center">
+            <button
+              onClick={onGoToRegister}
+              className="text-xs font-bold text-[#00E676] hover:underline flex items-center gap-1.5 mx-auto"
+            >
+              <UserPlus size={14} />
+              Não tem conta? Criar conta premium
+            </button>
+          </div>
+
           {/* Demo Credentials Info */}
           <div className="mt-6 p-4 bg-[#13131A]/80 border border-white/5 rounded-2xl text-left">
             <p className="text-xs font-bold text-[#00E676] mb-1 flex items-center gap-1">
@@ -136,7 +165,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               Acesso de Demonstração
             </p>
             <p className="text-xs text-gray-400">
-              Use as credenciais pré-preenchidas para testar todas as funcionalidades do banco digital.
+              Use as credenciais pré-preenchidas ou clique em "Criar conta" para simular o onboarding completo.
             </p>
           </div>
         </div>

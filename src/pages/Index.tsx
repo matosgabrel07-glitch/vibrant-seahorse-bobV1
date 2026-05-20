@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import LoginScreen from '@/components/LoginScreen';
+import RegisterScreen from '@/components/RegisterScreen';
 import MainLayout from '@/components/MainLayout';
 import DashboardScreen from '@/components/DashboardScreen';
 import StatementScreen from '@/components/StatementScreen';
@@ -14,6 +15,7 @@ import { getBankState, saveBankState, BankState, UserProfile } from '@/utils/moc
 
 const Index = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isRegistering, setIsRegistering] = useState(false);
   const [currentTab, setCurrentTab] = useState('dashboard');
   const [state, setState] = useState<BankState | null>(null);
 
@@ -45,6 +47,20 @@ const Index = () => {
   const handleLogout = () => {
     setIsLoggedIn(false);
     setCurrentTab('dashboard');
+  };
+
+  const handleRegisterSuccess = (newUser: UserProfile, password?: string) => {
+    setState(prev => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        user: newUser,
+        balance: 1000.00, // Give new users a starting balance of R$ 1.000,00!
+        transactions: [] // Start with fresh transactions
+      };
+    });
+    setIsRegistering(false);
+    setIsLoggedIn(true);
   };
 
   const handleUpdateUser = (updatedUser: UserProfile) => {
@@ -124,7 +140,20 @@ const Index = () => {
   };
 
   if (!isLoggedIn) {
-    return <LoginScreen onLoginSuccess={handleLoginSuccess} />;
+    if (isRegistering) {
+      return (
+        <RegisterScreen 
+          onRegisterSuccess={handleRegisterSuccess} 
+          onBackToLogin={() => setIsRegistering(false)} 
+        />
+      );
+    }
+    return (
+      <LoginScreen 
+        onLoginSuccess={handleLoginSuccess} 
+        onGoToRegister={() => setIsRegistering(true)} 
+      />
+    );
   }
 
   return (
