@@ -46,24 +46,34 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const rgBackInputRef = useRef<HTMLInputElement>(null);
   const selfieInputRef = useRef<HTMLInputElement>(null);
 
-  // Format CPF helper
+  // Robust CPF formatter
   const handleCpfChange = (val: string) => {
-    const clean = val.replace(/\D/g, '');
+    const clean = val.replace(/\D/g, '').slice(0, 11);
     let formatted = clean;
-    if (clean.length > 3) formatted = clean.slice(0, 3) + '.' + clean.slice(3);
-    if (clean.length > 6) formatted = formatted.slice(0, 7) + '.' + formatted.slice(6);
-    if (clean.length > 9) formatted = formatted.slice(0, 11) + '-' + formatted.slice(9, 11);
-    setCpf(formatted.slice(0, 14));
+    if (clean.length > 9) {
+      formatted = `${clean.slice(0, 3)}.${clean.slice(3, 6)}.${clean.slice(6, 9)}-${clean.slice(9, 11)}`;
+    } else if (clean.length > 6) {
+      formatted = `${clean.slice(0, 3)}.${clean.slice(3, 6)}.${clean.slice(6)}`;
+    } else if (clean.length > 3) {
+      formatted = `${clean.slice(0, 3)}.${clean.slice(3)}`;
+    }
+    setCpf(formatted);
   };
 
-  // Format Phone helper
+  // Robust Phone formatter
   const handlePhoneChange = (val: string) => {
-    const clean = val.replace(/\D/g, '');
-    let formatted = clean;
-    if (clean.length > 0) formatted = '(' + clean;
-    if (clean.length > 2) formatted = formatted.slice(0, 3) + ') ' + formatted.slice(3);
-    if (clean.length > 7) formatted = formatted.slice(0, 10) + '-' + formatted.slice(10, 14);
-    setPhone(formatted.slice(0, 15));
+    const clean = val.replace(/\D/g, '').slice(0, 11);
+    let formatted = '';
+    if (clean.length > 0) {
+      formatted += `(${clean.slice(0, 2)}`;
+    }
+    if (clean.length > 2) {
+      formatted += `) ${clean.slice(2, 7)}`;
+    }
+    if (clean.length > 7) {
+      formatted += `-${clean.slice(7, 11)}`;
+    }
+    setPhone(formatted || clean);
   };
 
   const handleStep1Submit = (e: React.FormEvent) => {
@@ -111,7 +121,6 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   };
 
   const startFacialScan = () => {
-    // Trigger the hidden file input for selfie/camera
     if (selfieInputRef.current) {
       selfieInputRef.current.click();
     }
@@ -123,7 +132,6 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       return;
     }
     setIsScanning(true);
-    // Simulate a premium biometric scan animation on the uploaded photo
     setTimeout(() => {
       setIsScanning(false);
       setStep(4);
