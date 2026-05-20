@@ -17,12 +17,6 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
   const [isLoading, setIsLoading] = useState(false);
   const [language, setLanguage] = useState('PT');
 
-  const handleQuickDemoAccess = () => {
-    setEmail('demo@novapay.com');
-    setPassword('123456');
-    showSuccess('Credenciais de demonstração preenchidas! 🚀');
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
@@ -192,23 +186,6 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
               )}
             </button>
           </form>
-
-          {/* Quick Demo Access Box */}
-          <div className="mt-6 p-3.5 bg-[#0E1E1B] border border-[#00F2C9]/10 rounded-2xl text-left space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-[10px] font-bold text-[#00F2C9] uppercase tracking-wider">Acesso Rápido (Demo)</span>
-              <span className="w-1.5 h-1.5 bg-[#00F2C9] rounded-full animate-pulse"></span>
-            </div>
-            <p className="text-[10px] text-gray-400 leading-relaxed">
-              Clique no botão abaixo para preencher automaticamente as credenciais de teste do sistema.
-            </p>
-            <button
-              onClick={handleQuickDemoAccess}
-              className="w-full py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-[10px] font-bold text-white transition-all"
-            >
-              Preencher Credenciais de Teste
-            </button>
-          </div>
 
           {/* Create Account Button */}
           <div className="mt-6 pt-4 border-t border-white/5 text-center">
