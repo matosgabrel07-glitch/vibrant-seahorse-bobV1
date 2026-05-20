@@ -60,7 +60,7 @@ const Index = () => {
       return {
         ...prev,
         user: newUser,
-        balance: 1000.00, // Give new users a starting balance of R$ 1.000,00!
+        balance: 0.00, // Start with zero balance
         transactions: [] // Start with fresh transactions
       };
     });
