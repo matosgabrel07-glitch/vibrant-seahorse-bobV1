@@ -14,7 +14,9 @@ import {
   ShieldCheck,
   ScanFace,
   Lock,
-  Check
+  Check,
+  Lightbulb,
+  ShieldAlert
 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { UserProfile } from '@/utils/mockData';
@@ -465,6 +467,28 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 Para garantir a segurança da sua conta, envie uma foto nítida ou arquivo da frente e do verso do seu documento de identidade (RG ou CNH).
               </p>
 
+              {/* Capture Tips Panel */}
+              <div className="bg-[#0E1E1B] border border-[#00F2C9]/10 rounded-2xl p-4 space-y-2.5">
+                <h4 className="text-xs font-bold text-[#00F2C9] flex items-center gap-1.5">
+                  <Lightbulb size={14} />
+                  Dicas para uma boa captura:
+                </h4>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-gray-400">
+                  <li className="flex items-center gap-1.5">
+                    <span className="text-[#00F2C9]">✓</span> Evite reflexos e sombras na foto
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <span className="text-[#00F2C9]">✓</span> Use um fundo de cor neutra
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <span className="text-[#00F2C9]">✓</span> Mantenha o documento inteiro visível
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <span className="text-[#00F2C9]">✓</span> Certifique-se de que os dados estão legíveis
+                  </li>
+                </ul>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 {/* RG Front */}
                 <div className="space-y-2">
@@ -472,7 +496,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgFrontInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgFront ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
+                      rgFront ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00F2C9]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgFront ? (
@@ -486,7 +510,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                           <Upload size={20} />
                         </div>
                         <span className="text-xs font-bold text-gray-300">Enviar Frente</span>
-                        <span className="text-[9px] text-gray-500">Selecione uma foto ou arquivo</span>
+                        <span className="text-[9px] text-gray-500">Formatos: JPG, PNG. Máx: 10MB</span>
                       </>
                     )}
                   </div>
@@ -498,7 +522,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgBackInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgBack ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
+                      rgBack ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00F2C9]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgBack ? (
@@ -512,11 +536,17 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                           <Upload size={20} />
                         </div>
                         <span className="text-xs font-bold text-gray-300">Enviar Verso</span>
-                        <span className="text-[9px] text-gray-500">Selecione uma foto ou arquivo</span>
+                        <span className="text-[9px] text-gray-500">Formatos: JPG, PNG. Máx: 10MB</span>
                       </>
                     )}
                   </div>
                 </div>
+              </div>
+
+              {/* Security Badge */}
+              <div className="flex items-center justify-center gap-2 py-2 border-t border-white/5 text-[10px] text-gray-500">
+                <ShieldAlert size={12} className="text-[#00F2C9]" />
+                <span>Seus dados estão criptografados e protegidos de acordo com a LGPD.</span>
               </div>
 
               <button
