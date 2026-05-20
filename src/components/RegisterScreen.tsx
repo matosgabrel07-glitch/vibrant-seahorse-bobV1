@@ -99,14 +99,14 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       const base64String = reader.result as string;
       if (side === 'front') {
         setRgFront(base64String);
-        showSuccess('Frente do RG carregada com sucesso! 📄');
+        showSuccess('Frente do documento carregada com sucesso.');
       } else if (side === 'back') {
         setRgBack(base64String);
-        showSuccess('Verso do RG carregado com sucesso! 📄');
+        showSuccess('Verso do documento carregado com sucesso.');
       } else if (side === 'selfie') {
         setSelfie(base64String);
         setScanComplete(true);
-        showSuccess('Foto de perfil carregada com sucesso! 🤳');
+        showSuccess('Biometria facial capturada com sucesso.');
       }
     };
     reader.readAsDataURL(file);
@@ -114,7 +114,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
 
   const handleStep2Submit = () => {
     if (!rgFront || !rgBack) {
-      showError('Por favor, envie as fotos da frente e do verso do seu RG.');
+      showError('Por favor, envie as fotos da frente e do verso do seu documento.');
       return;
     }
     setStep(3);
@@ -135,7 +135,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
     setTimeout(() => {
       setIsScanning(false);
       setStep(4);
-      showSuccess('Biometria facial confirmada com sucesso! Rosto verificado.');
+      showSuccess('Validação biométrica concluída com sucesso.');
     }, 2500);
   };
 
