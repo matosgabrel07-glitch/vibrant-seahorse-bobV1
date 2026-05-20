@@ -22,6 +22,12 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
       return;
     }
 
+    // Strict validation for @gmail.com
+    if (!email.toLowerCase().endsWith('@gmail.com')) {
+      showError('Por favor, insira um e-mail válido do Gmail (@gmail.com).');
+      return;
+    }
+
     setIsLoading(true);
 
     // Simulate network request
@@ -89,7 +95,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seu@email.com"
+                  placeholder="seuemail@gmail.com"
                   className="w-full pl-12 pr-4 py-3 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] focus:ring-1 focus:ring-[#00F2C9] transition-all"
                   required
                 />
