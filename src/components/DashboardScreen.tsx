@@ -17,7 +17,8 @@ import {
   Info,
   MoreHorizontal,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  Gift
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -49,12 +50,6 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   // Calculate monthly summary
   const recentTransactions = transactions.slice(0, 5);
-  const totalIncome = transactions
-    .filter(t => t.type === 'entrada' && t.status === 'concluido')
-    .reduce((acc, curr) => acc + curr.amount, 0);
-  const totalExpense = transactions
-    .filter(t => t.type === 'saida' && t.status === 'concluido')
-    .reduce((acc, curr) => acc + curr.amount, 0);
 
   // Chart data preparation (last 7 days of transactions)
   const chartData = [
@@ -79,126 +74,147 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   return (
     <div className="space-y-6 text-left">
-      {/* AstroPay Hero Section */}
-      <div className="bg-[#081613] border border-white/5 rounded-3xl p-6 relative overflow-hidden">
-        {/* Top Row: Initials & Promo Pill & Eye */}
-        <div className="flex justify-between items-center mb-6">
-          <div className="w-10 h-10 rounded-full bg-[#142B26] border border-white/10 flex items-center justify-center text-sm font-bold text-gray-300">
-            JS
-          </div>
+      {/* AstroPay Premium Hero Section */}
+      <div className="bg-gradient-to-b from-[#0E221E] to-[#081613] border border-white/5 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+        {/* Background decorative glow */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#00F2C9]/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+        {/* Top Row: Profile Initials, Promo Pill & Eye Toggle */}
+        <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#142B26] border border-white/10 flex items-center justify-center text-sm font-bold text-[#00F2C9] shadow-inner">
+              JS
+            </div>
+            <div>
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Conta Premium</span>
+              <h3 className="text-xs font-bold text-white">João Silva</h3>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2.5">
             <button 
               onClick={() => showSuccess('Você resgatou seu bônus de 5 USD! 💵')}
-              className="px-4 py-1.5 bg-[#00F2C9] hover:bg-[#00D1B2] text-[#05120F] font-bold text-xs rounded-full transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#00F2C9]/10 to-[#00B0FF]/10 hover:from-[#00F2C9]/20 hover:to-[#00B0FF]/20 border border-[#00F2C9]/20 hover:border-[#00F2C9]/40 rounded-xl text-xs font-bold text-[#00F2C9] transition-all shadow-lg"
             >
+              <Gift size={14} />
               Ganhe 5 USD
             </button>
             <button 
               onClick={() => setShowBalance(!showBalance)}
-              className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-gray-300 transition-colors"
+              className="p-2.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-gray-300 hover:text-white transition-all"
             >
-              {showBalance ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showBalance ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
         </div>
 
-        {/* Balance Row */}
-        <div className="mb-6">
-          <div className="flex items-center gap-1.5 text-gray-400 text-xs font-medium">
-            <span>Saldo total</span>
-            <Info size={14} className="cursor-pointer" onClick={() => showSuccess('Este é o saldo consolidado de todas as suas moedas.')} />
+        {/* Main Balance Display */}
+        <div className="mb-8">
+          <div className="flex items-center gap-1.5 text-gray-400 text-xs font-semibold tracking-wider uppercase">
+            <span>Saldo Total Consolidado</span>
+            <Info size={14} className="text-gray-500 hover:text-white cursor-pointer transition-colors" onClick={() => showSuccess('Este é o saldo consolidado de todas as suas moedas convertidas para BRL.')} />
           </div>
-          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white mt-1">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2 font-sans">
             {showBalance ? formatCurrency(balance) : '••••••'}
           </h2>
         </div>
 
-        {/* Multi-currency Cards Row */}
+        {/* Multi-currency Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           {/* BRL Card */}
-          <div className="bg-[#0E221E] border border-white/5 rounded-2xl p-4 flex flex-col justify-between min-h-[120px]">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">🇧🇷</span>
-              <span className="font-bold text-xs text-white">BRL</span>
+          <div className="bg-[#0A1715] border border-white/5 rounded-2xl p-5 flex flex-col justify-between min-h-[130px] hover:border-[#00F2C9]/20 transition-all group">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2.5">
+                <span className="text-2xl shadow-sm">🇧🇷</span>
+                <div>
+                  <p className="font-bold text-xs text-white leading-none">BRL</p>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Real Brasileiro</p>
+                </div>
+              </div>
+              <span className="text-[9px] font-bold text-[#00F2C9] bg-[#00F2C9]/10 px-2 py-0.5 rounded-full">
+                + 2,4% a.a.
+              </span>
             </div>
-            <div className="mt-3">
-              <p className="text-[10px] text-gray-400">Saldo disponível</p>
-              <p className="text-lg font-black text-white mt-0.5">
+            <div className="mt-4">
+              <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Saldo disponível</p>
+              <p className="text-xl font-bold text-white mt-1">
                 {showBalance ? formatCurrency(balance - blockedBalance) : '••••••'}
               </p>
             </div>
-            <span className="text-[10px] text-[#00F2C9] font-bold mt-2 flex items-center gap-0.5">
-              + 2,4% a.a.
-            </span>
           </div>
 
           {/* USD Card */}
-          <div className="bg-[#0E221E] border border-white/5 rounded-2xl p-4 flex flex-col justify-between min-h-[120px]">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">🇺🇸</span>
-              <span className="font-bold text-xs text-white">USD</span>
+          <div className="bg-[#0A1715] border border-white/5 rounded-2xl p-5 flex flex-col justify-between min-h-[130px] hover:border-[#00B0FF]/20 transition-all group">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2.5">
+                <span className="text-2xl shadow-sm">🇺🇸</span>
+                <div>
+                  <p className="font-bold text-xs text-white leading-none">USD</p>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Dólar Americano</p>
+                </div>
+              </div>
+              <span className="text-[9px] font-bold text-[#00B0FF] bg-[#00B0FF]/10 px-2 py-0.5 rounded-full">
+                + 6,0% a.a.
+              </span>
             </div>
-            <div className="mt-3">
-              <p className="text-[10px] text-gray-400">Saldo disponível</p>
-              <p className="text-lg font-black text-white mt-0.5">
+            <div className="mt-4">
+              <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Saldo disponível</p>
+              <p className="text-xl font-bold text-white mt-1">
                 {showBalance ? '$ 404,43' : '••••••'}
               </p>
             </div>
-            <span className="text-[10px] text-[#00F2C9] font-bold mt-2 flex items-center gap-0.5">
-              + 6,0% a.a.
-            </span>
           </div>
         </div>
 
         {/* Add Currency Button */}
         <button 
           onClick={() => showSuccess('Funcionalidade de adicionar nova moeda em breve!')}
-          className="w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 mb-6"
+          className="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 rounded-2xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2 mb-8"
         >
-          <Plus size={14} />
-          Adicionar moeda
+          <Plus size={14} className="text-[#00F2C9]" />
+          Adicionar nova moeda
         </button>
 
         {/* Circular Quick Actions */}
-        <div className="grid grid-cols-4 gap-2 pt-4 border-t border-white/5">
+        <div className="grid grid-cols-4 gap-4 pt-6 border-t border-white/5">
           <button 
             onClick={() => onQuickAction('depositar')}
             className="flex flex-col items-center gap-2 group"
           >
-            <div className="w-12 h-12 rounded-full bg-[#00F2C9] hover:bg-[#00D1B2] text-[#05120F] flex items-center justify-center transition-all group-hover:scale-105">
+            <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
               <Plus size={20} />
             </div>
-            <span className="text-[10px] font-bold text-gray-300">Adicionar</span>
+            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Adicionar</span>
           </button>
 
           <button 
             onClick={() => onQuickAction('transferir')}
             className="flex flex-col items-center gap-2 group"
           >
-            <div className="w-12 h-12 rounded-full bg-[#00F2C9] hover:bg-[#00D1B2] text-[#05120F] flex items-center justify-center transition-all group-hover:scale-105">
+            <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
               <ArrowUp size={20} />
             </div>
-            <span className="text-[10px] font-bold text-gray-300">Enviar</span>
+            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Enviar</span>
           </button>
 
           <button 
             onClick={() => onQuickAction('cobrar')}
             className="flex flex-col items-center gap-2 group"
           >
-            <div className="w-12 h-12 rounded-full bg-[#00F2C9] hover:bg-[#00D1B2] text-[#05120F] flex items-center justify-center transition-all group-hover:scale-105">
+            <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
               <ArrowDown size={20} />
             </div>
-            <span className="text-[10px] font-bold text-gray-300">Receber</span>
+            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Receber</span>
           </button>
 
           <button 
             onClick={() => onQuickAction('pagamentos')}
             className="flex flex-col items-center gap-2 group"
           >
-            <div className="w-12 h-12 rounded-full bg-[#00F2C9] hover:bg-[#00D1B2] text-[#05120F] flex items-center justify-center transition-all group-hover:scale-105">
+            <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
               <MoreHorizontal size={20} />
             </div>
-            <span className="text-[10px] font-bold text-gray-300">Mais</span>
+            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Mais</span>
           </button>
         </div>
       </div>
