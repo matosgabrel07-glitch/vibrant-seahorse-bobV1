@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import LoginScreen from '@/components/LoginScreen';
 import RegisterScreen from '@/components/RegisterScreen';
+import PinSetupScreen from '@/components/PinSetupScreen';
 import MainLayout from '@/components/MainLayout';
 import DashboardScreen from '@/components/DashboardScreen';
 import StatementScreen from '@/components/StatementScreen';
@@ -16,6 +17,7 @@ import { getBankState, saveBankState, BankState, UserProfile } from '@/utils/moc
 const Index = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
+  const [needsPinSetup, setNeedsPinSetup] = useState(false);
   const [currentTab, setCurrentTab] = useState('dashboard');
   const [state, setState] = useState<BankState | null>(null);
 
@@ -42,10 +44,12 @@ const Index = () => {
 
   const handleLoginSuccess = () => {
     setIsLoggedIn(true);
+    setNeedsPinSetup(true); // Trigger PIN setup right after login
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
+    setNeedsPinSetup(false);
     setCurrentTab('dashboard');
   };
 
@@ -61,6 +65,11 @@ const Index = () => {
     });
     setIsRegistering(false);
     setIsLoggedIn(true);
+    setNeedsPinSetup(true); // Trigger PIN setup right after registration
+  };
+
+  const handlePinCreated = (pin: string) => {
+    setNeedsPinSetup(false); // PIN setup complete, proceed to dashboard
   };
 
   const handleUpdateUser = (updatedUser: UserProfile) => {
@@ -153,6 +162,12 @@ const Index = () => {
         onLoginSuccess={handleLoginSuccess} 
         onGoToRegister={() => setIsRegistering(true)} 
       />
+    );
+  }
+
+  if (needsPinSetup) {
+    return (
+      <PinSetupScreen onPinCreated={handlePinCreated} />
     );
   }
 
