@@ -148,9 +148,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0A0A0F] px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#05120F] px-4 py-12 relative overflow-hidden">
       {/* Background Glow Effects */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00E676]/10 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00F2C9]/10 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#00B0FF]/10 blur-[120px] pointer-events-none"></div>
 
       {/* Hidden File Inputs */}
@@ -180,11 +180,11 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       <div className="w-full max-w-xl z-10">
         {/* Logo & Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center p-2.5 bg-gradient-primary rounded-2xl shadow-lg shadow-[#00E676]/20 mb-3">
-            <Flame className="text-[#0A0A0F]" size={28} />
+          <div className="inline-flex items-center justify-center p-2.5 bg-gradient-primary rounded-2xl shadow-lg shadow-[#00F2C9]/20 mb-3">
+            <Flame className="text-[#05120F]" size={28} />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white">
-            Nova<span className="text-[#00E676]">Pay</span>
+            Astro<span className="text-[#00F2C9]">Pay</span>
           </h1>
           <p className="text-xs text-gray-400 mt-1">
             Abra sua conta premium em poucos minutos com segurança máxima.
@@ -197,16 +197,16 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
             <div key={s} className="flex items-center">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                 step === s 
-                  ? 'bg-gradient-primary text-[#0A0A0F] scale-110 shadow-lg shadow-[#00E676]/20' 
+                  ? 'bg-gradient-primary text-[#05120F] scale-110 shadow-lg shadow-[#00F2C9]/20' 
                   : step > s 
-                    ? 'bg-[#00E676]/20 text-[#00E676] border border-[#00E676]/30' 
-                    : 'bg-[#13131A] text-gray-500 border border-white/5'
+                    ? 'bg-[#00F2C9]/20 text-[#00F2C9] border border-[#00F2C9]/30' 
+                    : 'bg-[#0E1E1B] text-gray-500 border border-white/5'
               }`}>
                 {step > s ? '✓' : s}
               </div>
               {s < 4 && (
                 <div className={`h-[2px] w-12 sm:w-16 mx-2 transition-all ${
-                  step > s ? 'bg-[#00E676]' : 'bg-white/5'
+                  step > s ? 'bg-[#00F2C9]' : 'bg-white/5'
                 }`} />
               )}
             </div>
@@ -221,7 +221,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
             <form onSubmit={handleStep1Submit} className="space-y-5">
               <div className="flex justify-between items-center mb-2">
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <User size={18} className="text-[#00E676]" />
+                  <User size={18} className="text-[#00F2C9]" />
                   Dados Pessoais
                 </h2>
                 <button 
@@ -246,7 +246,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Seu nome completo"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#13131A] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00E676] transition-all"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                   </div>
@@ -264,7 +264,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="seu@email.com"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#13131A] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00E676] transition-all"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                   </div>
@@ -283,7 +283,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={cpf}
                         onChange={(e) => handleCpfChange(e.target.value)}
                         placeholder="000.000.000-00"
-                        className="w-full pl-11 pr-4 py-2.5 bg-[#13131A] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00E676] transition-all"
+                        className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
                     </div>
@@ -301,7 +301,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={phone}
                         onChange={(e) => handlePhoneChange(e.target.value)}
                         placeholder="(11) 99999-9999"
-                        className="w-full pl-11 pr-4 py-2.5 bg-[#13131A] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00E676] transition-all"
+                        className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
                     </div>
@@ -316,7 +316,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Crie uma senha forte"
-                    className="w-full px-4 py-2.5 bg-[#13131A] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00E676] transition-all"
+                    className="w-full px-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                     required
                   />
                 </div>
@@ -324,7 +324,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
 
               <button
                 type="submit"
-                className="w-full py-3 bg-gradient-primary text-[#0A0A0F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 mt-4"
+                className="w-full py-3 bg-gradient-primary text-[#05120F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 mt-4"
               >
                 Próximo Passo: Documentos
                 <ArrowRight size={16} />
@@ -359,13 +359,13 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgFrontInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgFront ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#13131A]'
+                      rgFront ? 'border-[#00F2C9]/50 bg-[#00F2C9]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgFront ? (
                       <>
                         <img src={rgFront} alt="Frente do RG" className="w-full h-24 object-cover rounded-lg" />
-                        <span className="text-[10px] text-[#00E676] font-bold">✓ Foto Carregada</span>
+                        <span className="text-[10px] text-[#00F2C9] font-bold">✓ Foto Carregada</span>
                       </>
                     ) : (
                       <>
@@ -385,13 +385,13 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgBackInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgBack ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#13131A]'
+                      rgBack ? 'border-[#00F2C9]/50 bg-[#00F2C9]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgBack ? (
                       <>
                         <img src={rgBack} alt="Verso do RG" className="w-full h-24 object-cover rounded-lg" />
-                        <span className="text-[10px] text-[#00E676] font-bold">✓ Foto Carregada</span>
+                        <span className="text-[10px] text-[#00F2C9] font-bold">✓ Foto Carregada</span>
                       </>
                     ) : (
                       <>
@@ -408,7 +408,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
 
               <button
                 onClick={handleStep2Submit}
-                className="w-full py-3 bg-gradient-primary text-[#0A0A0F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 mt-4"
+                className="w-full py-3 bg-gradient-primary text-[#05120F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 mt-4"
               >
                 Próximo Passo: Confirmação Facial
                 <ArrowRight size={16} />
@@ -437,9 +437,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
               </p>
 
               {/* Simulated Camera Scanner */}
-              <div className="relative w-full max-w-[280px] h-[280px] mx-auto rounded-full border-4 border-white/10 overflow-hidden bg-[#0A0A0F] flex items-center justify-center">
+              <div className="relative w-full max-w-[280px] h-[280px] mx-auto rounded-full border-4 border-white/10 overflow-hidden bg-[#05120F] flex items-center justify-center">
                 {isScanning && (
-                  <div className="absolute inset-x-0 h-1 bg-[#00E676] shadow-[0_0_15px_#00E676] animate-pulse top-0" style={{
+                  <div className="absolute inset-x-0 h-1 bg-[#00F2C9] shadow-[0_0_15px_#00F2C9] animate-pulse top-0" style={{
                     animation: 'scan 2s infinite ease-in-out'
                   }}></div>
                 )}
@@ -475,7 +475,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 <button
                   onClick={handleStep3Submit}
                   disabled={!scanComplete || isScanning}
-                  className="flex-1 py-3 bg-gradient-primary text-[#0A0A0F] font-bold rounded-xl text-xs hover:scale-[1.01] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-3 bg-gradient-primary text-[#05120F] font-bold rounded-xl text-xs hover:scale-[1.01] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
                 >
                   {isScanning ? 'Analisando...' : 'Confirmar Rosto'}
                   <ArrowRight size={16} />
@@ -487,7 +487,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
           {/* STEP 4: Success & Finish */}
           {step === 4 && (
             <div className="text-center space-y-6 py-4">
-              <div className="inline-flex p-4 bg-[#00E676]/10 text-[#00E676] rounded-full animate-bounce">
+              <div className="inline-flex p-4 bg-[#00F2C9]/10 text-[#00F2C9] rounded-full animate-bounce">
                 <ShieldCheck size={48} />
               </div>
 
@@ -501,12 +501,12 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
               <div className="bg-[#1A1A24]/50 p-4 rounded-2xl border border-white/5 max-w-xs mx-auto text-left space-y-2">
                 <p className="text-xs text-gray-400">Nome: <strong className="text-white">{name}</strong></p>
                 <p className="text-xs text-gray-400">CPF: <strong className="text-white">{cpf}</strong></p>
-                <p className="text-xs text-gray-400">Status da Conta: <strong className="text-[#00E676]">Ativa & Premium</strong></p>
+                <p className="text-xs text-gray-400">Status da Conta: <strong className="text-[#00F2C9]">Ativa & Premium</strong></p>
               </div>
 
               <button
                 onClick={handleFinishRegistration}
-                className="w-full py-3.5 bg-gradient-primary text-[#0A0A0F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all"
+                className="w-full py-3.5 bg-gradient-primary text-[#05120F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all"
               >
                 Acessar Minha Conta Premium
               </button>

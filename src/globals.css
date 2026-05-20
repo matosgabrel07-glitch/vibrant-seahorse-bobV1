@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 240 30% 5%;
+    --background: 165 60% 3%;
     --foreground: 0 0% 98%;
 
-    --card: 240 17% 9%;
+    --card: 165 35% 7%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 240 17% 9%;
+    --popover: 165 35% 7%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 145 100% 45%;
-    --primary-foreground: 240 30% 5%;
+    --primary: 170 100% 47%; /* AstroPay Cyan #00F2C9 */
+    --primary-foreground: 165 60% 3%;
 
-    --secondary: 199 100% 50%;
-    --secondary-foreground: 240 30% 5%;
+    --secondary: 190 100% 45%;
+    --secondary-foreground: 165 60% 3%;
 
-    --muted: 240 10% 15%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 165 20% 12%;
+    --muted-foreground: 165 10% 65%;
 
-    --accent: 240 10% 15%;
+    --accent: 165 20% 12%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 10% 15%;
-    --input: 240 10% 15%;
-    --ring: 145 100% 45%;
+    --border: 165 20% 12%;
+    --input: 165 20% 12%;
+    --ring: 170 100% 47%;
 
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
 }
 
@@ -44,7 +44,7 @@
   }
 
   body {
-    @apply bg-[#0A0A0F] text-foreground antialiased;
+    @apply bg-[#05120F] text-foreground antialiased;
     font-family: 'DM Sans', sans-serif;
   }
 
@@ -56,9 +56,9 @@
 
 /* Custom Glassmorphism & Premium Styles */
 .glass-card {
-  background: rgba(19, 19, 26, 0.75);
+  background: rgba(14, 30, 27, 0.8);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .glass-card-hover {
@@ -67,18 +67,18 @@
 
 .glass-card-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 230, 118, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(0, 230, 118, 0.15);
+  border-color: rgba(0, 242, 201, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 242, 201, 0.15);
 }
 
 .text-gradient-primary {
-  background: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
+  background: linear-gradient(135deg, #00F2C9 0%, #00B0FF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .bg-gradient-primary {
-  background: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
+  background: linear-gradient(135deg, #00F2C9 0%, #00B0FF 100%);
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */

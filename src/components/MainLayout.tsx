@@ -56,24 +56,24 @@ const MainLayout: React.FC<MainLayoutProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-white flex flex-col md:flex-row relative">
+    <div className="min-h-screen bg-[#05120F] text-white flex flex-col md:flex-row relative">
       {/* Background Glow Effects */}
-      <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#00E676]/5 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#00F2C9]/5 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#00B0FF]/5 blur-[120px] pointer-events-none"></div>
 
       {/* Sidebar - Desktop */}
-      <aside className={`hidden md:flex flex-col bg-[#13131A] border-r border-white/5 transition-all duration-300 z-30 ${
+      <aside className={`hidden md:flex flex-col bg-[#0E1E1B] border-r border-white/5 transition-all duration-300 z-30 ${
         isSidebarOpen ? 'w-64' : 'w-20'
       }`}>
         {/* Sidebar Header */}
         <div className="p-6 flex items-center justify-between border-b border-white/5">
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="p-2 bg-gradient-primary rounded-xl shrink-0">
-              <Flame className="text-[#0A0A0F]" size={20} />
+              <Flame className="text-[#05120F]" size={20} />
             </div>
             {isSidebarOpen && (
               <span className="font-black text-lg tracking-tight text-white">
-                Nova<span className="text-[#00E676]">Pay</span>
+                Astro<span className="text-[#00F2C9]">Pay</span>
               </span>
             )}
           </div>
@@ -96,7 +96,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
                 onClick={() => setCurrentTab(item.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
                   isActive 
-                    ? 'bg-gradient-primary text-[#0A0A0F] shadow-lg shadow-[#00E676]/10' 
+                    ? 'bg-gradient-primary text-[#05120F] shadow-lg shadow-[#00F2C9]/10' 
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -122,13 +122,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
         {/* Header */}
-        <header className="bg-[#13131A]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="bg-[#0E1E1B]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-3 md:hidden">
             <div className="p-1.5 bg-gradient-primary rounded-lg">
-              <Flame className="text-[#0A0A0F]" size={16} />
+              <Flame className="text-[#05120F]" size={16} />
             </div>
             <span className="font-black text-base tracking-tight text-white">
-              Nova<span className="text-[#00E676]">Pay</span>
+              Astro<span className="text-[#00F2C9]">Pay</span>
             </span>
           </div>
 
@@ -143,15 +143,15 @@ const MainLayout: React.FC<MainLayoutProps> = ({
             <div className="relative">
               <button 
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="p-2.5 bg-[#1A1A24] hover:bg-[#222230] rounded-xl text-gray-300 hover:text-white transition-all relative"
+                className="p-2.5 bg-[#142B26] hover:bg-[#1C3D36] rounded-xl text-gray-300 hover:text-white transition-all relative"
               >
                 <Bell size={18} />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00E676] rounded-full animate-pulse"></span>
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00F2C9] rounded-full animate-pulse"></span>
               </button>
 
               {/* Notifications Dropdown */}
               {showNotifications && (
-                <div className="absolute right-0 mt-2 w-80 bg-[#13131A] border border-white/5 rounded-2xl shadow-2xl p-4 z-50 text-left">
+                <div className="absolute right-0 mt-2 w-80 bg-[#0E1E1B] border border-white/5 rounded-2xl shadow-2xl p-4 z-50 text-left">
                   <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/5">
                     <h4 className="font-bold text-sm text-white">Notificações</h4>
                     <button 
@@ -159,7 +159,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
                         setShowNotifications(false);
                         showSuccess('Notificações marcadas como lidas!');
                       }}
-                      className="text-xs text-[#00E676] hover:underline"
+                      className="text-xs text-[#00F2C9] hover:underline"
                     >
                       Limpar tudo
                     </button>
@@ -180,7 +180,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
             {/* User Profile Button */}
             <button 
               onClick={() => setCurrentTab('perfil')}
-              className="flex items-center gap-2.5 p-1.5 bg-[#1A1A24] hover:bg-[#222230] rounded-xl transition-all border border-white/5"
+              className="flex items-center gap-2.5 p-1.5 bg-[#142B26] hover:bg-[#1C3D36] rounded-xl transition-all border border-white/5"
             >
               <img 
                 src={user.avatar} 
@@ -201,7 +201,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
       </div>
 
       {/* Bottom Navigation - Mobile */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#13131A]/95 backdrop-blur-lg border-t border-white/5 py-2 px-4 flex justify-around items-center z-30">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#0E1E1B]/95 backdrop-blur-lg border-t border-white/5 py-2 px-4 flex justify-around items-center z-30">
         {menuItems.slice(0, 5).map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -210,7 +210,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
               key={item.id}
               onClick={() => setCurrentTab(item.id)}
               className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${
-                isActive ? 'text-[#00E676]' : 'text-gray-500'
+                isActive ? 'text-[#00F2C9]' : 'text-gray-500'
               }`}
             >
               <Icon size={20} />
@@ -221,7 +221,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
         <button
           onClick={() => setCurrentTab('perfil')}
           className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${
-            currentTab === 'perfil' ? 'text-[#00E676]' : 'text-gray-500'
+            currentTab === 'perfil' ? 'text-[#00F2C9]' : 'text-gray-500'
           }`}
         >
           <User size={20} />
