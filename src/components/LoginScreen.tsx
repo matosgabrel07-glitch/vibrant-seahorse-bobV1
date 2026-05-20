@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, Sparkles, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, UserPlus } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 
 interface LoginScreenProps {
@@ -10,8 +10,8 @@ interface LoginScreenProps {
 }
 
 const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegister }) => {
-  const [email, setEmail] = useState('demo@novapay.com');
-  const [password, setPassword] = useState('123456');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -102,7 +102,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
                 <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Senha</label>
                 <button
                   type="button"
-                  onClick={() => showSuccess('Dica: Use a senha padrão 123456')}
+                  onClick={() => showSuccess('Instruções de recuperação enviadas para o seu e-mail cadastrado.')}
                   className="text-xs text-[#00B0FF] hover:underline"
                 >
                   Esqueceu a senha?
@@ -139,10 +139,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-[#05120F] border-t-transparent rounded-full animate-spin"></div>
               ) : (
-                <>
-                  Entrar com Segurança
-                  <Sparkles size={16} />
-                </>
+                "Entrar"
               )}
             </button>
           </form>
