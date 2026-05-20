@@ -13,7 +13,6 @@ import {
   Bell, 
   Menu, 
   X, 
-  Flame,
   Sparkles
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
@@ -68,8 +67,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({
         {/* Sidebar Header */}
         <div className="p-6 flex items-center justify-between border-b border-white/5">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="p-2 bg-gradient-primary rounded-xl shrink-0">
-              <Flame className="text-[#05120F]" size={20} />
+            <div className="p-1 bg-white/5 rounded-xl shrink-0">
+              <img src="/astropay-logo.png" alt="AstroPay Logo" className="w-8 h-8 object-contain rounded-lg" />
             </div>
             {isSidebarOpen && (
               <span className="font-black text-lg tracking-tight text-white">
@@ -124,8 +123,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({
         {/* Header */}
         <header className="bg-[#0E1E1B]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-3 md:hidden">
-            <div className="p-1.5 bg-gradient-primary rounded-lg">
-              <Flame className="text-[#05120F]" size={16} />
+            <div className="p-1 bg-white/5 rounded-lg">
+              <img src="/astropay-logo.png" alt="AstroPay Logo" className="w-6 h-6 object-contain rounded-md" />
             </div>
             <span className="font-black text-base tracking-tight text-white">
               Astro<span className="text-[#00F2C9]">Pay</span>

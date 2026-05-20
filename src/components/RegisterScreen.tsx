@@ -11,7 +11,6 @@ import {
   ArrowRight, 
   ArrowLeft, 
   Sparkles, 
-  Flame,
   ShieldCheck,
   ScanFace
 } from 'lucide-react';
@@ -179,9 +178,9 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
 
       <div className="w-full max-w-xl z-10">
         {/* Logo & Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center p-2.5 bg-gradient-primary rounded-2xl shadow-lg shadow-[#00F2C9]/20 mb-3">
-            <Flame className="text-[#05120F]" size={28} />
+        <div className="text-center mb-6 flex flex-col items-center">
+          <div className="inline-flex items-center justify-center p-1 bg-white/5 rounded-2xl shadow-lg shadow-[#00F2C9]/10 mb-3">
+            <img src="/astropay-logo.png" alt="AstroPay Logo" className="w-14 h-14 object-contain rounded-xl" />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white">
             Astro<span className="text-[#00F2C9]">Pay</span>
@@ -359,13 +358,13 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgFrontInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgFront ? 'border-[#00F2C9]/50 bg-[#00F2C9]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
+                      rgFront ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgFront ? (
                       <>
                         <img src={rgFront} alt="Frente do RG" className="w-full h-24 object-cover rounded-lg" />
-                        <span className="text-[10px] text-[#00F2C9] font-bold">✓ Foto Carregada</span>
+                        <span className="text-[10px] text-[#00E676] font-bold">✓ Foto Carregada</span>
                       </>
                     ) : (
                       <>
@@ -385,13 +384,13 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   <div 
                     onClick={() => rgBackInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
-                      rgBack ? 'border-[#00F2C9]/50 bg-[#00F2C9]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
+                      rgBack ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#0E1E1B]'
                     }`}
                   >
                     {rgBack ? (
                       <>
                         <img src={rgBack} alt="Verso do RG" className="w-full h-24 object-cover rounded-lg" />
-                        <span className="text-[10px] text-[#00F2C9] font-bold">✓ Foto Carregada</span>
+                        <span className="text-[10px] text-[#00E676] font-bold">✓ Foto Carregada</span>
                       </>
                     ) : (
                       <>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, Sparkles, Flame, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, Sparkles, UserPlus } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 
 interface LoginScreenProps {
@@ -61,9 +61,9 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
 
       <div className="w-full max-w-md z-10">
         {/* Logo & Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center p-3 bg-gradient-primary rounded-2xl shadow-lg shadow-[#00F2C9]/20 mb-4">
-            <Flame className="text-[#05120F]" size={32} />
+        <div className="text-center mb-8 flex flex-col items-center">
+          <div className="inline-flex items-center justify-center p-1 bg-white/5 rounded-3xl shadow-lg shadow-[#00F2C9]/10 mb-4">
+            <img src="/astropay-logo.png" alt="AstroPay Logo" className="w-20 h-20 object-contain rounded-2xl" />
           </div>
           <h1 className="text-3xl font-black tracking-tight text-white">
             Astro<span className="text-[#00F2C9]">Pay</span>

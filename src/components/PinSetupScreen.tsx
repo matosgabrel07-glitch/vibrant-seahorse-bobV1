@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, Sparkles, Flame, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Lock, Sparkles, ArrowRight } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 
 interface PinSetupScreenProps {
@@ -65,9 +65,9 @@ const PinSetupScreen: React.FC<PinSetupScreenProps> = ({ onPinCreated }) => {
 
       <div className="w-full max-w-md z-10">
         {/* Logo & Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center p-2.5 bg-gradient-primary rounded-2xl shadow-lg shadow-[#00F2C9]/20 mb-3">
-            <Flame className="text-[#05120F]" size={28} />
+        <div className="text-center mb-6 flex flex-col items-center">
+          <div className="inline-flex items-center justify-center p-1 bg-white/5 rounded-2xl shadow-lg shadow-[#00F2C9]/10 mb-3">
+            <img src="/astropay-logo.png" alt="AstroPay Logo" className="w-12 h-12 object-contain rounded-xl" />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white">
             Astro<span className="text-[#00F2C9]">Pay</span>
