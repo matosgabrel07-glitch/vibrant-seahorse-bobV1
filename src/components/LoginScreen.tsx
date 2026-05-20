@@ -54,7 +54,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#05120F] px-4 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#05120F] px-4 py-12 relative overflow-hidden">
       {/* Background Glow Effects */}
       <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00F2C9]/10 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#00B0FF]/10 blur-[120px] pointer-events-none"></div>
@@ -68,14 +68,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
           <h1 className="text-3xl font-black tracking-tight text-white">
             Astro<span className="text-[#00F2C9]">Pay</span>
           </h1>
-          <p className="text-sm text-gray-400 mt-2">
-            O banco digital premium para quem busca o próximo nível.
+          <p className="text-xs sm:text-sm text-gray-400 mt-3 max-w-xs sm:max-w-sm leading-relaxed font-medium">
+            Sua conta global multimoedas com segurança institucional, conversão instantânea e soluções financeiras de alta performance.
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="glass-card rounded-3xl p-8 shadow-2xl border border-white/5">
-          <h2 className="text-xl font-bold text-white mb-6 text-left">Acesse sua conta</h2>
+        <div className="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/5">
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-6 text-left">Acesse sua conta</h2>
 
           <form onSubmit={handleSubmit} className="space-y-5 text-left">
             {/* Email Input */}
