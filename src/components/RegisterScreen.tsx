@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { 
   User, 
   Mail, 
@@ -16,7 +16,7 @@ import {
   ScanFace
 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
-import { UserProfile, BankState } from '@/utils/mockData';
+import { UserProfile } from '@/utils/mockData';
 
 interface RegisterScreenProps {
   onRegisterSuccess: (newUser: UserProfile, password: string) => void;
@@ -33,7 +33,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
 
-  // Step 2: RG Upload
+  // Step 2: RG Upload (Real Base64 strings)
   const [rgFront, setRgFront] = useState<string | null>(null);
   const [rgBack, setRgBack] = useState<string | null>(null);
 
@@ -41,6 +41,11 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const [isScanning, setIsScanning] = useState(false);
   const [scanComplete, setScanComplete] = useState(false);
   const [selfie, setSelfie] = useState<string | null>(null);
+
+  // Refs for hidden file inputs
+  const rgFrontInputRef = useRef<HTMLInputElement>(null);
+  const rgBackInputRef = useRef<HTMLInputElement>(null);
+  const selfieInputRef = useRef<HTMLInputElement>(null);
 
   // Format CPF helper
   const handleCpfChange = (val: string) => {
@@ -75,19 +80,27 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
     setStep(2);
   };
 
-  const handleRgUpload = (side: 'front' | 'back') => {
-    // Simulate file upload with premium placeholder images
-    const simulatedUrl = side === 'front' 
-      ? 'https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=400&auto=format&fit=crop&q=60'
-      : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=60';
-    
-    if (side === 'front') {
-      setRgFront(simulatedUrl);
-      showSuccess('Frente do RG carregada com sucesso!');
-    } else {
-      setRgBack(simulatedUrl);
-      showSuccess('Verso do RG carregado com sucesso!');
-    }
+  // Handle real file selection and convert to Base64
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, side: 'front' | 'back' | 'selfie') => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result as string;
+      if (side === 'front') {
+        setRgFront(base64String);
+        showSuccess('Frente do RG carregada com sucesso! 📄');
+      } else if (side === 'back') {
+        setRgBack(base64String);
+        showSuccess('Verso do RG carregado com sucesso! 📄');
+      } else if (side === 'selfie') {
+        setSelfie(base64String);
+        setScanComplete(true);
+        showSuccess('Foto de perfil carregada com sucesso! 🤳');
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleStep2Submit = () => {
@@ -99,16 +112,10 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   };
 
   const startFacialScan = () => {
-    setIsScanning(true);
-    setScanComplete(false);
-    
-    // Simulate facial scanning animation
-    setTimeout(() => {
-      setIsScanning(false);
-      setScanComplete(true);
-      setSelfie('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80');
-      showSuccess('Biometria facial confirmada com sucesso! Rosto verificado.');
-    }, 3000);
+    // Trigger the hidden file input for selfie/camera
+    if (selfieInputRef.current) {
+      selfieInputRef.current.click();
+    }
   };
 
   const handleStep3Submit = () => {
@@ -116,7 +123,13 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       showError('Por favor, realize a confirmação facial antes de prosseguir.');
       return;
     }
-    setStep(4);
+    setIsScanning(true);
+    // Simulate a premium biometric scan animation on the uploaded photo
+    setTimeout(() => {
+      setIsScanning(false);
+      setStep(4);
+      showSuccess('Biometria facial confirmada com sucesso! Rosto verificado.');
+    }, 2500);
   };
 
   const handleFinishRegistration = () => {
@@ -139,6 +152,30 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       {/* Background Glow Effects */}
       <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00E676]/10 blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#00B0FF]/10 blur-[120px] pointer-events-none"></div>
+
+      {/* Hidden File Inputs */}
+      <input 
+        type="file" 
+        ref={rgFrontInputRef} 
+        onChange={(e) => handleFileChange(e, 'front')} 
+        accept="image/*" 
+        className="hidden" 
+      />
+      <input 
+        type="file" 
+        ref={rgBackInputRef} 
+        onChange={(e) => handleFileChange(e, 'back')} 
+        accept="image/*" 
+        className="hidden" 
+      />
+      <input 
+        type="file" 
+        ref={selfieInputRef} 
+        onChange={(e) => handleFileChange(e, 'selfie')} 
+        accept="image/*" 
+        capture="user" 
+        className="hidden" 
+      />
 
       <div className="w-full max-w-xl z-10">
         {/* Logo & Header */}
@@ -312,7 +349,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
               </div>
 
               <p className="text-xs text-gray-400 leading-relaxed">
-                Para garantir a segurança da sua conta, precisamos de uma foto nítida do seu documento de identidade (RG ou CNH).
+                Para garantir a segurança da sua conta, envie uma foto nítida ou arquivo da frente e do verso do seu documento de identidade (RG ou CNH).
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -320,7 +357,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-gray-400">Frente do Documento</label>
                   <div 
-                    onClick={() => handleRgUpload('front')}
+                    onClick={() => rgFrontInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
                       rgFront ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#13131A]'
                     }`}
@@ -336,7 +373,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                           <Upload size={20} />
                         </div>
                         <span className="text-xs font-bold text-gray-300">Enviar Frente</span>
-                        <span className="text-[9px] text-gray-500">Clique para simular envio</span>
+                        <span className="text-[9px] text-gray-500">Selecione uma foto ou arquivo</span>
                       </>
                     )}
                   </div>
@@ -346,7 +383,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-gray-400">Verso do Documento</label>
                   <div 
-                    onClick={() => handleRgUpload('back')}
+                    onClick={() => rgBackInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all min-h-[160px] ${
                       rgBack ? 'border-[#00E676]/50 bg-[#00E676]/5' : 'border-white/10 hover:border-[#00B0FF]/50 bg-[#13131A]'
                     }`}
@@ -362,7 +399,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                           <Upload size={20} />
                         </div>
                         <span className="text-xs font-bold text-gray-300">Enviar Verso</span>
-                        <span className="text-[9px] text-gray-500">Clique para simular envio</span>
+                        <span className="text-[9px] text-gray-500">Selecione uma foto ou arquivo</span>
                       </>
                     )}
                   </div>
@@ -396,7 +433,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
               </div>
 
               <p className="text-xs text-gray-400 leading-relaxed">
-                Posicione seu rosto no centro da câmera para realizar a validação biométrica de segurança.
+                Tire uma selfie ou envie uma foto nítida do seu rosto para realizar a validação biométrica de segurança.
               </p>
 
               {/* Simulated Camera Scanner */}
@@ -407,17 +444,12 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   }}></div>
                 )}
 
-                {scanComplete ? (
-                  <img src={selfie!} alt="Selfie" className="w-full h-full object-cover" />
-                ) : isScanning ? (
-                  <div className="text-center space-y-2 z-10">
-                    <ScanFace size={48} className="text-[#00E676] mx-auto animate-pulse" />
-                    <p className="text-xs font-bold text-[#00E676]">Analisando biometria...</p>
-                  </div>
+                {selfie ? (
+                  <img src={selfie} alt="Selfie" className="w-full h-full object-cover" />
                 ) : (
                   <div className="text-center space-y-3 z-10 p-4">
                     <Camera size={40} className="text-gray-500 mx-auto" />
-                    <p className="text-xs text-gray-400">Clique no botão abaixo para iniciar a verificação facial.</p>
+                    <p className="text-xs text-gray-400">Clique no botão abaixo para selecionar ou tirar sua foto.</p>
                   </div>
                 )}
               </div>
@@ -437,15 +469,15 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Camera size={16} />
-                  {scanComplete ? 'Refazer Foto' : 'Iniciar Scanner'}
+                  {scanComplete ? 'Alterar Foto' : 'Selecionar Foto'}
                 </button>
                 
                 <button
                   onClick={handleStep3Submit}
-                  disabled={!scanComplete}
+                  disabled={!scanComplete || isScanning}
                   className="flex-1 py-3 bg-gradient-primary text-[#0A0A0F] font-bold rounded-xl text-xs hover:scale-[1.01] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
                 >
-                  Confirmar Rosto
+                  {isScanning ? 'Analisando...' : 'Confirmar Rosto'}
                   <ArrowRight size={16} />
                 </button>
               </div>
