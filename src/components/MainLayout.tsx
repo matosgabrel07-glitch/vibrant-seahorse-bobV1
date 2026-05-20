@@ -1,0 +1,235 @@
+"use client";
+
+import React, { useState } from 'react';
+import { 
+  LayoutDashboard, 
+  Receipt, 
+  ArrowLeftRight, 
+  CreditCard, 
+  DollarSign, 
+  TrendingUp, 
+  User, 
+  LogOut, 
+  Bell, 
+  Menu, 
+  X, 
+  Flame,
+  Sparkles
+} from 'lucide-react';
+import { showSuccess } from '@/utils/toast';
+
+interface MainLayoutProps {
+  currentTab: string;
+  setCurrentTab: (tab: string) => void;
+  onLogout: () => void;
+  user: {
+    name: string;
+    avatar: string;
+  };
+  children: React.ReactNode;
+}
+
+const MainLayout: React.FC<MainLayoutProps> = ({ 
+  currentTab, 
+  setCurrentTab, 
+  onLogout, 
+  user, 
+  children 
+}) => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  const menuItems = [
+    { id: 'dashboard', label: 'Início', icon: LayoutDashboard },
+    { id: 'extrato', label: 'Extrato', icon: Receipt },
+    { id: 'transferir', label: 'Pix & Enviar', icon: ArrowLeftRight },
+    { id: 'cartoes', label: 'Cartões', icon: CreditCard },
+    { id: 'pagamentos', label: 'Pagamentos', icon: DollarSign },
+    { id: 'investimentos', label: 'Investimentos', icon: TrendingUp },
+    { id: 'perfil', label: 'Minha Conta', icon: User },
+  ];
+
+  const notifications = [
+    { id: 1, title: 'Pix Recebido', desc: 'Você recebeu R$ 120,00 de Carlos Souza.', time: 'Há 10 min' },
+    { id: 2, title: 'Fatura Fechada', desc: 'Sua fatura de R$ 847,20 está pronta para pagamento.', time: 'Há 2 horas' },
+    { id: 3, title: 'Rendimento Diário', desc: 'Seu CDB rendeu R$ 1,45 hoje.', time: 'Há 5 horas' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0A0A0F] text-white flex flex-col md:flex-row relative">
+      {/* Background Glow Effects */}
+      <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#00E676]/5 blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#00B0FF]/5 blur-[120px] pointer-events-none"></div>
+
+      {/* Sidebar - Desktop */}
+      <aside className={`hidden md:flex flex-col bg-[#13131A] border-r border-white/5 transition-all duration-300 z-30 ${
+        isSidebarOpen ? 'w-64' : 'w-20'
+      }`}>
+        {/* Sidebar Header */}
+        <div className="p-6 flex items-center justify-between border-b border-white/5">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="p-2 bg-gradient-primary rounded-xl shrink-0">
+              <Flame className="text-[#0A0A0F]" size={20} />
+            </div>
+            {isSidebarOpen && (
+              <span className="font-black text-lg tracking-tight text-white">
+                Nova<span className="text-[#00E676]">Pay</span>
+              </span>
+            )}
+          </div>
+          <button 
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="text-gray-400 hover:text-white transition-colors"
+          >
+            {isSidebarOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="flex-1 p-4 space-y-1.5">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = currentTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setCurrentTab(item.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
+                  isActive 
+                    ? 'bg-gradient-primary text-[#0A0A0F] shadow-lg shadow-[#00E676]/10' 
+                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Icon size={20} className="shrink-0" />
+                {isSidebarOpen && <span>{item.label}</span>}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-white/5">
+          <button
+            onClick={onLogout}
+            className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold text-rose-500 hover:bg-rose-500/10 transition-all"
+          >
+            <LogOut size={20} className="shrink-0" />
+            {isSidebarOpen && <span>Sair da Conta</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+        {/* Header */}
+        <header className="bg-[#13131A]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 flex items-center justify-between sticky top-0 z-20">
+          <div className="flex items-center gap-3 md:hidden">
+            <div className="p-1.5 bg-gradient-primary rounded-lg">
+              <Flame className="text-[#0A0A0F]" size={16} />
+            </div>
+            <span className="font-black text-base tracking-tight text-white">
+              Nova<span className="text-[#00E676]">Pay</span>
+            </span>
+          </div>
+
+          <div className="hidden md:block text-left">
+            <h2 className="text-sm font-bold text-gray-400">Olá, {user.name} 👋</h2>
+            <p className="text-xs text-gray-500">Seja bem-vindo ao seu banco premium.</p>
+          </div>
+
+          {/* Header Actions */}
+          <div className="flex items-center gap-4 ml-auto md:ml-0">
+            {/* Notifications */}
+            <div className="relative">
+              <button 
+                onClick={() => setShowNotifications(!showNotifications)}
+                className="p-2.5 bg-[#1A1A24] hover:bg-[#222230] rounded-xl text-gray-300 hover:text-white transition-all relative"
+              >
+                <Bell size={18} />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00E676] rounded-full animate-pulse"></span>
+              </button>
+
+              {/* Notifications Dropdown */}
+              {showNotifications && (
+                <div className="absolute right-0 mt-2 w-80 bg-[#13131A] border border-white/5 rounded-2xl shadow-2xl p-4 z-50 text-left">
+                  <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/5">
+                    <h4 className="font-bold text-sm text-white">Notificações</h4>
+                    <button 
+                      onClick={() => {
+                        setShowNotifications(false);
+                        showSuccess('Notificações marcadas como lidas!');
+                      }}
+                      className="text-xs text-[#00E676] hover:underline"
+                    >
+                      Limpar tudo
+                    </button>
+                  </div>
+                  <div className="space-y-3 max-h-60 overflow-y-auto no-scrollbar">
+                    {notifications.map((n) => (
+                      <div key={n.id} className="p-2.5 hover:bg-white/5 rounded-xl transition-colors">
+                        <p className="text-xs font-bold text-white">{n.title}</p>
+                        <p className="text-[11px] text-gray-400 mt-0.5">{n.desc}</p>
+                        <span className="text-[9px] text-gray-500 mt-1 block">{n.time}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* User Profile Button */}
+            <button 
+              onClick={() => setCurrentTab('perfil')}
+              className="flex items-center gap-2.5 p-1.5 bg-[#1A1A24] hover:bg-[#222230] rounded-xl transition-all border border-white/5"
+            >
+              <img 
+                src={user.avatar} 
+                alt={user.name} 
+                className="w-8 h-8 rounded-lg object-cover"
+              />
+              <span className="hidden sm:block text-xs font-bold text-gray-300 pr-2">{user.name}</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="flex-1 p-4 md:p-8 overflow-y-auto">
+          <div className="max-w-5xl mx-auto animate-fade-in">
+            {children}
+          </div>
+        </main>
+      </div>
+
+      {/* Bottom Navigation - Mobile */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#13131A]/95 backdrop-blur-lg border-t border-white/5 py-2 px-4 flex justify-around items-center z-30">
+        {menuItems.slice(0, 5).map((item) => {
+          const Icon = item.icon;
+          const isActive = currentTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setCurrentTab(item.id)}
+              className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${
+                isActive ? 'text-[#00E676]' : 'text-gray-500'
+              }`}
+            >
+              <Icon size={20} />
+              <span className="text-[10px] font-bold">{item.label}</span>
+            </button>
+          );
+        })}
+        <button
+          onClick={() => setCurrentTab('perfil')}
+          className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${
+            currentTab === 'perfil' ? 'text-[#00E676]' : 'text-gray-500'
+          }`}
+        >
+          <User size={20} />
+          <span className="text-[10px] font-bold">Perfil</span>
+        </button>
+      </nav>
+    </div>
+  );
+};
+
+export default MainLayout;
