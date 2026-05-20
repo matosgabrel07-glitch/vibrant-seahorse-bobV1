@@ -18,7 +18,8 @@ import {
   MoreHorizontal,
   ArrowUp,
   ArrowDown,
-  Gift
+  Gift,
+  Link2
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -46,7 +47,8 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
   setCurrentTab,
   onQuickAction
 }) => {
-  const [showBalance, setShowBalance] = useState(true);
+  // Set showBalance to false by default so it starts hidden
+  const [showBalance, setShowBalance] = useState(false);
 
   // Calculate monthly summary
   const recentTransactions = transactions.slice(0, 5);
@@ -197,14 +199,15 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Enviar</span>
           </button>
 
+          {/* Payment Link Quick Action */}
           <button 
-            onClick={() => onQuickAction('cobrar')}
+            onClick={() => onQuickAction('link-pagamento')}
             className="flex flex-col items-center gap-2 group"
           >
             <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
-              <ArrowDown size={20} />
+              <Link2 size={20} />
             </div>
-            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Receber</span>
+            <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Link Pago</span>
           </button>
 
           <button 

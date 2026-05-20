@@ -12,6 +12,7 @@ import CardsScreen from '@/components/CardsScreen';
 import PaymentsScreen from '@/components/PaymentsScreen';
 import InvestmentsScreen from '@/components/InvestmentsScreen';
 import ProfileScreen from '@/components/ProfileScreen';
+import PaymentLinkScreen from '@/components/PaymentLinkScreen';
 import { getBankState, saveBankState, BankState, UserProfile } from '@/utils/mockData';
 
 const Index = () => {
@@ -145,7 +146,11 @@ const Index = () => {
   };
 
   const handleQuickAction = (action: string) => {
-    setCurrentTab(action);
+    if (action === 'link-pagamento') {
+      setCurrentTab('link-pagamento');
+    } else {
+      setCurrentTab(action);
+    }
   };
 
   if (!isLoggedIn) {
@@ -226,6 +231,12 @@ const Index = () => {
           user={state.user}
           onUpdateUser={handleUpdateUser}
           onLogout={handleLogout}
+        />
+      )}
+
+      {currentTab === 'link-pagamento' && (
+        <PaymentLinkScreen 
+          onBack={() => setCurrentTab('dashboard')}
         />
       )}
     </MainLayout>
