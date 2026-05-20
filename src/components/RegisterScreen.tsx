@@ -12,7 +12,9 @@ import {
   ArrowLeft, 
   Sparkles, 
   ShieldCheck,
-  ScanFace
+  ScanFace,
+  Lock,
+  Check
 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { UserProfile } from '@/utils/mockData';
@@ -31,6 +33,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const [cpf, setCpf] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // Step 2: RG Upload (Real Base64 strings)
   const [rgFront, setRgFront] = useState<string | null>(null);
@@ -45,6 +48,15 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const rgFrontInputRef = useRef<HTMLInputElement>(null);
   const rgBackInputRef = useRef<HTMLInputElement>(null);
   const selfieInputRef = useRef<HTMLInputElement>(null);
+
+  // Auto-capitalize name helper
+  const handleNameChange = (val: string) => {
+    const words = val.split(' ');
+    const capitalized = words
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    setName(capitalized);
+  };
 
   // Robust CPF formatter
   const handleCpfChange = (val: string) => {
@@ -76,14 +88,56 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
     setPhone(formatted || clean);
   };
 
+  // Real-time validation helpers
+  const isNameValid = name.trim().split(' ').length >= 2 && name.trim().split(' ')[1].length >= 2;
+  const isEmailValid = email.includes('@') && email.split('@')[1]?.includes('.') && email.split('@')[1]?.split('.')[1]?.length >= 2;
+  const isCpfValid = cpf.length === 14;
+  const isPhoneValid = phone.length >= 14;
+
+  // Password strength calculator
+  const getPasswordStrength = () => {
+    if (!password) return { label: '', color: 'bg-gray-700', width: 'w-0', textColor: 'text-gray-500' };
+    if (password.length < 6) return { label: 'Fraca', color: 'bg-rose-500', width: 'w-1/3', textColor: 'text-rose-400' };
+    
+    const hasNumbers = /\D/.test(password);
+    const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    
+    if (password.length >= 8 && hasNumbers && hasSpecial) {
+      return { label: 'Forte', color: 'bg-[#00F2C9]', width: 'w-full', textColor: 'text-[#00F2C9]' };
+    }
+    return { label: 'Média', color: 'bg-amber-500', width: 'w-2/3', textColor: 'text-amber-400' };
+  };
+
+  const strength = getPasswordStrength();
+
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !cpf || !phone || !password) {
       showError('Por favor, preencha todos os campos obrigatórios.');
       return;
     }
-    if (cpf.length < 14) {
+    if (!isNameValid) {
+      showError('Por favor, insira seu nome e sobrenome.');
+      return;
+    }
+    if (!isEmailValid) {
+      showError('Por favor, insira um e-mail válido.');
+      return;
+    }
+    if (!isCpfValid) {
       showError('Por favor, insira um CPF válido.');
+      return;
+    }
+    if (!isPhoneValid) {
+      showError('Por favor, insira um número de celular válido.');
+      return;
+    }
+    if (password.length < 6) {
+      showError('A senha deve conter pelo menos 6 caracteres.');
+      return;
+    }
+    if (!acceptedTerms) {
+      showError('Você precisa aceitar os Termos de Uso e Política de Privacidade.');
       return;
     }
     setStep(2);
@@ -251,11 +305,16 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                     <input
                       type="text"
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => handleNameChange(e.target.value)}
                       placeholder="Seu nome completo"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
+                    {isNameValid && (
+                      <span className="absolute right-4 top-3 text-[#00F2C9]">
+                        <Check size={16} />
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -271,9 +330,14 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="seu@email.com"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
+                    {isEmailValid && (
+                      <span className="absolute right-4 top-3 text-[#00F2C9]">
+                        <Check size={16} />
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -290,9 +354,14 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={cpf}
                         onChange={(e) => handleCpfChange(e.target.value)}
                         placeholder="000.000.000-00"
-                        className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
+                      {isCpfValid && (
+                        <span className="absolute right-4 top-3 text-[#00F2C9]">
+                          <Check size={16} />
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -308,25 +377,62 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={phone}
                         onChange={(e) => handlePhoneChange(e.target.value)}
                         placeholder="(11) 99999-9999"
-                        className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
+                      {isPhoneValid && (
+                        <span className="absolute right-4 top-3 text-[#00F2C9]">
+                          <Check size={16} />
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                {/* Password */}
+                {/* Password with Strength Meter */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Senha de Acesso</label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Crie uma senha forte"
-                    className="w-full px-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
-                    required
-                  />
+                  <div className="relative">
+                    <span className="absolute left-4 top-3 text-gray-500">
+                      <Lock size={16} />
+                    </span>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Crie uma senha forte"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      required
+                    />
+                  </div>
+                  
+                  {/* Password Strength Indicator */}
+                  {password && (
+                    <div className="space-y-1 pt-1">
+                      <div className="flex justify-between items-center text-[10px]">
+                        <span className="text-gray-500">Força da senha:</span>
+                        <span className={`font-bold ${strength.textColor}`}>{strength.label}</span>
+                      </div>
+                      <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className={`h-full ${strength.color} ${strength.width} transition-all duration-300`}></div>
+                      </div>
+                    </div>
+                  )}
                 </div>
+              </div>
+
+              {/* Terms and Conditions Checkbox */}
+              <div className="flex items-start gap-2.5 pt-2">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="rounded border-white/10 bg-[#0E1E1B] text-[#00F2C9] focus:ring-0 focus:ring-offset-0 w-4 h-4 cursor-pointer mt-0.5"
+                />
+                <label htmlFor="terms" className="text-[11px] text-gray-400 leading-relaxed cursor-pointer select-none">
+                  Ao continuar, declaro que li e aceito os <span className="text-[#00F2C9] hover:underline">Termos de Uso</span> e a <span className="text-[#00F2C9] hover:underline">Política de Privacidade</span> do AstroPay.
+                </label>
               </div>
 
               <button
