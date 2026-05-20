@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   User, 
   Mail, 
@@ -19,7 +19,9 @@ import {
   ShieldAlert,
   Sun,
   EyeOff,
-  Smile
+  Smile,
+  CreditCard,
+  Copy
 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { UserProfile } from '@/utils/mockData';
@@ -37,7 +39,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const [email, setEmail] = useState('');
   const [cpf, setCpf] = useState('');
   const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState(''); // Will be a 6-digit numeric PIN
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // Step 2: RG Upload (Real Base64 strings)
@@ -48,6 +50,16 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const [isScanning, setIsScanning] = useState(false);
   const [scanComplete, setScanComplete] = useState(false);
   const [selfie, setSelfie] = useState<string | null>(null);
+
+  // Generated Account Details for Step 4
+  const [accountNumber, setAccountNumber] = useState('');
+
+  useEffect(() => {
+    // Generate a random professional account number on mount
+    const randomNum = Math.floor(100000 + Math.random() * 900000);
+    const digit = Math.floor(Math.random() * 10);
+    setAccountNumber(`${randomNum}-${digit}`);
+  }, []);
 
   // Refs for hidden file inputs
   const rgFrontInputRef = useRef<HTMLInputElement>(null);
@@ -93,27 +105,36 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
     setPhone(formatted || clean);
   };
 
+  // Numeric Password (PIN) handler
+  const handlePasswordChange = (val: string) => {
+    const clean = val.replace(/\D/g, '').slice(0, 6);
+    setPassword(clean);
+  };
+
   // Real-time validation helpers
   const isNameValid = name.trim().split(' ').length >= 2 && name.trim().split(' ')[1].length >= 2;
   const isEmailValid = email.includes('@') && email.split('@')[1]?.includes('.') && email.split('@')[1]?.split('.')[1]?.length >= 2;
   const isCpfValid = cpf.length === 14;
   const isPhoneValid = phone.length >= 14;
+  const isPasswordValid = password.length === 6;
 
-  // Password strength calculator
-  const getPasswordStrength = () => {
+  // Numeric PIN strength calculator
+  const getPinStrength = () => {
     if (!password) return { label: '', color: 'bg-gray-700', width: 'w-0', textColor: 'text-gray-500' };
-    if (password.length < 6) return { label: 'Fraca', color: 'bg-rose-500', width: 'w-1/3', textColor: 'text-rose-400' };
+    if (password.length < 6) return { label: 'Incompleta', color: 'bg-rose-500', width: 'w-1/3', textColor: 'text-rose-400' };
     
-    const hasNumbers = /\D/.test(password);
-    const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-    
-    if (password.length >= 8 && hasNumbers && hasSpecial) {
-      return { label: 'Forte', color: 'bg-[#00F2C9]', width: 'w-full', textColor: 'text-[#00F2C9]' };
+    // Check for sequential numbers (e.g. 123456) or repeated numbers (e.g. 111111)
+    const isSequential = '01234567890'.includes(password) || '9876543210'.includes(password);
+    const isRepeated = /^(\d)\1+$/.test(password);
+
+    if (isSequential || isRepeated) {
+      return { label: 'Muito Óbvia (Insegura)', color: 'bg-rose-500', width: 'w-1/3', textColor: 'text-rose-400' };
     }
-    return { label: 'Média', color: 'bg-amber-500', width: 'w-2/3', textColor: 'text-amber-400' };
+    
+    return { label: 'Senha Forte', color: 'bg-[#00F2C9]', width: 'w-full', textColor: 'text-[#00F2C9]' };
   };
 
-  const strength = getPasswordStrength();
+  const strength = getPinStrength();
 
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,8 +158,12 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       showError('Por favor, insira um número de celular válido.');
       return;
     }
-    if (password.length < 6) {
-      showError('A senha deve conter pelo menos 6 caracteres.');
+    if (!isPasswordValid) {
+      showError('A senha numérica deve conter exatamente 6 dígitos.');
+      return;
+    }
+    if (strength.label.includes('Óbvia')) {
+      showError('Por segurança, escolha uma senha menos óbvia (evite sequências ou números repetidos).');
       return;
     }
     if (!acceptedTerms) {
@@ -196,6 +221,11 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
       setStep(4);
       showSuccess('Validação biométrica concluída com sucesso.');
     }, 2500);
+  };
+
+  const handleCopyAccountDetails = () => {
+    navigator.clipboard.writeText(`Banco: AstroPay S.A. (336)\nAgência: 0001\nConta: ${accountNumber}`);
+    showSuccess('Dados da conta copiados para a área de transferência! 📋');
   };
 
   const handleFinishRegistration = () => {
@@ -280,7 +310,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
         </div>
 
         {/* Registration Card */}
-        <div className="glass-card rounded-3xl p-8 shadow-2xl border border-white/5 text-left">
+        <div className="glass-card rounded-3xl p-8 shadow-2xl border border-white/5 text-left relative overflow-hidden">
           
           {/* STEP 1: Personal Info */}
           {step === 1 && (
@@ -394,28 +424,36 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                   </div>
                 </div>
 
-                {/* Password with Strength Meter */}
+                {/* Password with Strength Meter (Enforced Numeric PIN) */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Senha de Acesso</label>
+                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Senha de Acesso (6 Números)</label>
                   <div className="relative">
                     <span className="absolute left-4 top-3 text-gray-500">
                       <Lock size={16} />
                     </span>
                     <input
                       type="password"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={6}
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Crie uma senha forte"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      onChange={(e) => handlePasswordChange(e.target.value)}
+                      placeholder="Crie uma senha de 6 números"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all font-mono tracking-widest"
                       required
                     />
+                    {isPasswordValid && !strength.label.includes('Óbvia') && (
+                      <span className="absolute right-4 top-3 text-[#00F2C9]">
+                        <Check size={16} />
+                      </span>
+                    )}
                   </div>
                   
                   {/* Password Strength Indicator */}
                   {password && (
                     <div className="space-y-1 pt-1">
                       <div className="flex justify-between items-center text-[10px]">
-                        <span className="text-gray-500">Força da senha:</span>
+                        <span className="text-gray-500">Segurança do PIN:</span>
                         <span className={`font-bold ${strength.textColor}`}>{strength.label}</span>
                       </div>
                       <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
@@ -669,7 +707,14 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
 
           {/* STEP 4: Success & Finish */}
           {step === 4 && (
-            <div className="text-center space-y-6 py-4">
+            <div className="text-center space-y-6 py-4 relative">
+              {/* Confetti Animation Background */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-0 left-1/4 w-2 h-2 bg-[#00F2C9] rounded-full animate-ping"></div>
+                <div className="absolute top-10 right-1/4 w-3 h-3 bg-[#00B0FF] rounded-full animate-bounce"></div>
+                <div className="absolute top-20 left-1/3 w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
+              </div>
+
               <div className="inline-flex p-4 bg-[#00F2C9]/10 text-[#00F2C9] rounded-full animate-bounce">
                 <ShieldCheck size={48} />
               </div>
@@ -681,10 +726,46 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 </p>
               </div>
 
+              {/* Professional Digital Account Welcome Card */}
+              <div className="bg-gradient-to-br from-[#0E1E1B] to-[#05120F] border border-[#00F2C9]/20 rounded-2xl p-5 text-left space-y-4 relative shadow-xl">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <p className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Sua Conta Digital</p>
+                    <h4 className="text-sm font-black text-white mt-0.5">AstroPay Premium</h4>
+                  </div>
+                  <CreditCard className="text-[#00F2C9]" size={20} />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/5">
+                  <div>
+                    <p className="text-[9px] text-gray-500 uppercase font-bold">Banco</p>
+                    <p className="text-xs font-bold text-white">336 - AstroPay S.A.</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-gray-500 uppercase font-bold">Agência</p>
+                    <p className="text-xs font-bold text-white">0001</p>
+                  </div>
+                  <div className="col-span-2 flex justify-between items-end">
+                    <div>
+                      <p className="text-[9px] text-gray-500 uppercase font-bold">Conta Corrente</p>
+                      <p className="text-xs font-bold text-white font-mono">{accountNumber}</p>
+                    </div>
+                    <button 
+                      onClick={handleCopyAccountDetails}
+                      className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-all flex items-center gap-1 text-[10px] font-bold"
+                    >
+                      <Copy size={12} />
+                      Copiar Dados
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* User Info Summary */}
               <div className="bg-[#1A1A24]/50 p-4 rounded-2xl border border-white/5 max-w-xs mx-auto text-left space-y-2">
-                <p className="text-xs text-gray-400">Nome: <strong className="text-white">{name}</strong></p>
+                <p className="text-xs text-gray-400">Titular: <strong className="text-white">{name}</strong></p>
                 <p className="text-xs text-gray-400">CPF: <strong className="text-white">{cpf}</strong></p>
-                <p className="text-xs text-gray-400">Status da Conta: <strong className="text-[#00F2C9]">Ativa & Premium</strong></p>
+                <p className="text-xs text-gray-400">Senha de Acesso: <strong className="text-[#00F2C9]">PIN de 6 dígitos cadastrado</strong></p>
               </div>
 
               <button
