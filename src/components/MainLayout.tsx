@@ -13,7 +13,8 @@ import {
   Bell, 
   Menu, 
   X, 
-  Sparkles
+  Sparkles,
+  ArrowDownLeft
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
@@ -42,6 +43,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
     { id: 'dashboard', label: 'Início', icon: LayoutDashboard },
     { id: 'extrato', label: 'Extrato', icon: Receipt },
     { id: 'transferir', label: 'Pix & Enviar', icon: ArrowLeftRight },
+    { id: 'receber', label: 'Receber', icon: ArrowDownLeft },
     { id: 'cartoes', label: 'Cartões', icon: CreditCard },
     { id: 'pagamentos', label: 'Pagamentos', icon: DollarSign },
     { id: 'investimentos', label: 'Investimentos', icon: TrendingUp },

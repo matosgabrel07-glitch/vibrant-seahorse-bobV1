@@ -13,6 +13,7 @@ import PaymentsScreen from '@/components/PaymentsScreen';
 import InvestmentsScreen from '@/components/InvestmentsScreen';
 import ProfileScreen from '@/components/ProfileScreen';
 import PaymentLinkScreen from '@/components/PaymentLinkScreen';
+import ReceiveScreen from '@/components/ReceiveScreen';
 import { getBankState, saveBankState, BankState, UserProfile } from '@/utils/mockData';
 
 const Index = () => {
@@ -145,8 +146,30 @@ const Index = () => {
     });
   };
 
+  const handleReceiveSuccess = (amount: number, title: string, category: 'Salário' | 'Outros') => {
+    setState(prev => {
+      if (!prev) return null;
+      const newTx = {
+        id: `tx-${Date.now()}`,
+        type: 'entrada' as const,
+        category,
+        title,
+        amount,
+        date: new Date().toISOString(),
+        status: 'concluido' as const
+      };
+      return {
+        ...prev,
+        balance: prev.balance + amount,
+        transactions: [newTx, ...prev.transactions]
+      };
+    });
+  };
+
   const handleQuickAction = (action: string) => {
-    if (action === 'link-pagamento') {
+    if (action === 'depositar' || action === 'cobrar') {
+      setCurrentTab('receber');
+    } else if (action === 'link-pagamento') {
       setCurrentTab('link-pagamento');
     } else {
       setCurrentTab(action);
@@ -236,6 +259,13 @@ const Index = () => {
 
       {currentTab === 'link-pagamento' && (
         <PaymentLinkScreen 
+          onBack={() => setCurrentTab('dashboard')}
+        />
+      )}
+
+      {currentTab === 'receber' && (
+        <ReceiveScreen 
+          onReceiveSuccess={handleReceiveSuccess}
           onBack={() => setCurrentTab('dashboard')}
         />
       )}
