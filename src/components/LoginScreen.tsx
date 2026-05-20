@@ -47,7 +47,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
         showSuccess('Acesso autorizado! Bem-vindo ao AstroPay.');
         onLoginSuccess();
       } else {
-        showError('E-mail ou senha incorretos. Use as credenciais de demonstração.');
+        showError('E-mail ou senha incorretos.');
         setIsLoading(false);
       }
     }, 1200);
@@ -156,17 +156,6 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
               <UserPlus size={14} />
               Não tem conta? Criar conta premium
             </button>
-          </div>
-
-          {/* Demo Credentials Info */}
-          <div className="mt-6 p-4 bg-[#0E1E1B]/80 border border-white/5 rounded-2xl text-left">
-            <p className="text-xs font-bold text-[#00F2C9] mb-1 flex items-center gap-1">
-              <Sparkles size={12} />
-              Acesso de Demonstração
-            </p>
-            <p className="text-xs text-gray-400">
-              Use as credenciais pré-preenchidas ou clique em "Criar conta" para simular o onboarding completo.
-            </p>
           </div>
         </div>
 
