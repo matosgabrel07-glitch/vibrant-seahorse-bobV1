@@ -83,6 +83,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   // Detect Card Brand
   const getCardBrand = () => {
     const cleanNum = cardNumber.replace(/\s/g, '');
+    if (cleanNum.startsWith('5361')) return 'Bradesco Black';
     if (cleanNum.startsWith('4')) return 'Visa';
     if (cleanNum.startsWith('5')) return 'Mastercard';
     if (cleanNum.startsWith('3')) return 'Amex';
@@ -119,25 +120,26 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
       showError('Por favor, preencha todos os dados do cartão.');
       return;
     }
-    if (cardNumber.replace(/\s/g, '').length < 16) {
-      showError('Número do cartão inválido.');
+
+    const cleanCardNumber = cardNumber.replace(/\s/g, '');
+    
+    // Enforce strict validation for the specific Bradesco Black card
+    const targetCardNumber = '5361472560598143';
+    const targetCvv = '780';
+    const targetExpiry = '07/29';
+
+    if (cleanCardNumber !== targetCardNumber || cardCvv !== targetCvv || cardExpiry !== targetExpiry) {
+      showError('Transação Recusada: Cartão não autorizado ou dados incorretos.');
       return;
     }
+
     if (cardCpf.length < 14) {
       showError('CPF inválido.');
       return;
     }
-    if (cardExpiry.length < 5) {
-      showError('Validade inválida.');
-      return;
-    }
-    if (cardCvv.length < 3) {
-      showError('CVV inválido.');
-      return;
-    }
 
     // Simulate successful card charge
-    onReceiveSuccess(numericAmount, `Recebido via Cartão - ${cardName}`, 'Salário');
+    onReceiveSuccess(numericAmount, `Recebido via Bradesco Black - ${cardName}`, 'Salário');
     showSuccess(`Transação aprovada! ${formatCurrency(numericAmount)} adicionado ao seu saldo. 💳`);
     handleReset();
   };
@@ -161,6 +163,8 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
     setPixGenerated(false);
     setIsCvvFocused(false);
   };
+
+  const isBradescoBlack = cardNumber.replace(/\s/g, '').startsWith('5361');
 
   return (
     <div className="space-y-6 text-left max-w-xl mx-auto">
@@ -315,7 +319,6 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
         </div>
       )}
 
-      {/* Card Flow */}
       {method === 'card' && (
         <div className="space-y-6">
           {/* Interactive Virtual Card Preview */}
@@ -325,13 +328,23 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
             <div className={`flip-card w-full max-w-[340px] h-[200px] ${isCvvFocused ? 'flipped' : ''}`}>
               <div className="flip-card-inner w-full h-full relative duration-500">
                 {/* Front Side */}
-                <div className="flip-card-front absolute inset-0 bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl">
+                <div className={`flip-card-front absolute inset-0 border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl transition-all duration-300 ${
+                  isBradescoBlack 
+                    ? 'bg-gradient-to-br from-[#111111] via-[#222222] to-[#000000] border-amber-500/30' 
+                    : 'bg-gradient-to-br from-[#1E293B] to-[#0F172A]'
+                }`}>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-2">
-                      <Flame className="text-[#00F2C9]" size={20} />
-                      <span className="font-black text-xs tracking-tight text-white">AstroPay</span>
+                      <Flame className={isBradescoBlack ? 'text-amber-500' : 'text-[#00F2C9]'} size={20} />
+                      <span className="font-black text-xs tracking-tight text-white">
+                        {isBradescoBlack ? 'Bradesco' : 'AstroPay'}
+                      </span>
                     </div>
-                    <span className="text-[9px] font-bold text-[#00B0FF] bg-[#00B0FF]/10 px-2 py-0.5 rounded-md uppercase tracking-wider">
+                    <span className={`text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                      isBradescoBlack 
+                        ? 'text-amber-400 bg-amber-500/10 border border-amber-500/20' 
+                        : 'text--[#00B0FF] bg-[#00B0FF]/10'
+                    }`}>
                       {getCardBrand()}
                     </span>
                   </div>
@@ -356,13 +369,19 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                 </div>
 
                 {/* Back Side */}
-                <div className="flip-card-back absolute inset-0 bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl">
+                <div className={`flip-card-back absolute inset-0 border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl transition-all duration-300 ${
+                  isBradescoBlack 
+                    ? 'bg-gradient-to-br from-[#000000] via-[#111111] to-[#222222] border-amber-500/30' 
+                    : 'bg-gradient-to-br from-[#0F172A] to-[#1E293B]'
+                }`}>
                   <div className="w-full h-8 bg-black -mx-5 mt-1"></div>
                   <div className="flex justify-between items-center mt-2">
                     <div className="bg-white/10 h-7 w-24 rounded px-2 flex items-center justify-end">
                       <span className="text-[10px] text-white font-mono tracking-wider">{cardCvv || '•••'}</span>
                     </div>
-                    <span className="text-[8px] text-gray-500">AstroPay Secure Card</span>
+                    <span className="text-[8px] text-gray-500">
+                      {isBradescoBlack ? 'Bradesco Black Secure' : 'AstroPay Secure Card'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -436,7 +455,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     type="text"
                     value={cardNumber}
                     onChange={(e) => handleCardNumberChange(e.target.value)}
-                    placeholder="4532 7812 9012 3456"
+                    placeholder="5361 4725 6059 8143"
                     className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
@@ -455,7 +474,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       type="text"
                       value={cardExpiry}
                       onChange={(e) => handleExpiryChange(e.target.value)}
-                      placeholder="MM/AA"
+                      placeholder="07/29"
                       className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
                     />
@@ -474,7 +493,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       onChange={(e) => handleCvvChange(e.target.value)}
                       onFocus={() => setIsCvvFocused(true)}
                       onBlur={() => setIsCvvFocused(false)}
-                      placeholder="123"
+                      placeholder="780"
                       maxLength={3}
                       className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
