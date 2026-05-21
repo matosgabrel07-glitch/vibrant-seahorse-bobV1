@@ -9,7 +9,8 @@ import {
   User, 
   ArrowLeft,
   DollarSign,
-  Flame
+  Flame,
+  Users
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
@@ -19,25 +20,12 @@ interface TransferScreenProps {
   onTransferSuccess: (amount: number, title: string, description: string) => void;
 }
 
-const RECENT_CONTACTS = [
-  { name: 'Carlos Souza', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80', key: 'carlos@email.com' },
-  { name: 'Mariana Silva', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80', key: '123.456.789-11' },
-  { name: 'Roberto Santos', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80', key: 'roberto@pix.com' },
-  { name: 'Ana Oliveira', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=80', key: '(11) 99999-8888' },
-];
-
 const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSuccess }) => {
   const [step, setStep] = useState<'input' | 'review' | 'success'>('input');
   const [pixKey, setPixKey] = useState('');
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [recipientName, setRecipientName] = useState('');
-
-  const handleContactClick = (contact: typeof RECENT_CONTACTS[0]) => {
-    setPixKey(contact.key);
-    setRecipientName(contact.name);
-    showSuccess(`Contato ${contact.name} selecionado!`);
-  };
 
   const handleNext = () => {
     if (!pixKey) {
@@ -137,26 +125,16 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
             </button>
           </div>
 
-          {/* Recent Contacts */}
-          <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Contatos Recentes</h3>
-            <div className="grid grid-cols-4 gap-4">
-              {RECENT_CONTACTS.map((contact, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleContactClick(contact)}
-                  className="flex flex-col items-center gap-2 group"
-                >
-                  <img 
-                    src={contact.avatar} 
-                    alt={contact.name} 
-                    className="w-12 h-12 rounded-2xl object-cover border border-white/5 group-hover:border-[#00E676] transition-all"
-                  />
-                  <span className="text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors text-center line-clamp-1">
-                    {contact.name.split(' ')[0]}
-                  </span>
-                </button>
-              ))}
+          {/* Recent Contacts - Empty State */}
+          <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6 text-center py-8 space-y-3">
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mx-auto text-gray-500">
+              <Users size={18} />
+            </div>
+            <div>
+              <h3 className="text-xs font-bold text-white">Nenhum contato recente</h3>
+              <p className="text-[10px] text-gray-500 mt-1 max-w-xs mx-auto">
+                Seus contatos frequentes e transferências recentes aparecerão aqui para facilitar seus próximos envios.
+              </p>
             </div>
           </div>
         </div>
