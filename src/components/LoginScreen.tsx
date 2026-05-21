@@ -17,6 +17,17 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
   const [isLoading, setIsLoading] = useState(false);
   const [language, setLanguage] = useState('PT');
 
+  const handleLanguageChange = (lang: string) => {
+    if (lang === 'PT') {
+      showSuccess('Idioma alterado para Português! 🇧🇷');
+    } else {
+      // Force language to stay Portuguese and notify the user
+      showSuccess('O AstroPay está configurado em Português por padrão! 🇧🇷');
+    }
+    // Always keep state as 'PT'
+    setLanguage('PT');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
@@ -65,22 +76,22 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
         <div className="flex items-center gap-1.5 bg-white/5 border border-white/5 rounded-full px-3 py-1.5 text-xs text-gray-400">
           <Globe size={12} />
           <button 
-            onClick={() => { setLanguage('PT'); showSuccess('Idioma alterado para Português'); }} 
+            onClick={() => handleLanguageChange('PT')} 
             className={`hover:text-white transition-colors ${language === 'PT' ? 'text-[#00F2C9] font-bold' : ''}`}
           >
             PT
           </button>
           <span className="text-white/10">|</span>
           <button 
-            onClick={() => { setLanguage('EN'); showSuccess('Language changed to English'); }} 
-            className={`hover:text-white transition-colors ${language === 'EN' ? 'text-[#00F2C9] font-bold' : ''}`}
+            onClick={() => handleLanguageChange('EN')} 
+            className="hover:text-white transition-colors text-gray-400"
           >
             EN
           </button>
           <span className="text-white/10">|</span>
           <button 
-            onClick={() => { setLanguage('ES'); showSuccess('Idioma cambiado a Español'); }} 
-            className={`hover:text-white transition-colors ${language === 'ES' ? 'text-[#00F2C9] font-bold' : ''}`}
+            onClick={() => handleLanguageChange('ES')} 
+            className="hover:text-white transition-colors text-gray-400"
           >
             ES
           </button>
