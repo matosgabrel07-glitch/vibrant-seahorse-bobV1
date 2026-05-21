@@ -112,7 +112,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
     } else {
       setConvertedResult(amt * rate);
     }
-    showSuccess('Conversão simulada com sucesso! ⚡');
+    showSuccess('Conversão de moedas simulada com sucesso.');
   };
 
   return (
