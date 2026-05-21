@@ -65,6 +65,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
   const rgFrontInputRef = useRef<HTMLInputElement>(null);
   const rgBackInputRef = useRef<HTMLInputElement>(null);
   const selfieInputRef = useRef<HTMLInputElement>(null);
+  const selfieGalleryInputRef = useRef<HTMLInputElement>(null);
 
   // Auto-capitalize name helper
   const handleNameChange = (val: string) => {
@@ -204,12 +205,6 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
     setStep(3);
   };
 
-  const startFacialScan = () => {
-    if (selfieInputRef.current) {
-      selfieInputRef.current.click();
-    }
-  };
-
   const handleStep3Submit = () => {
     if (!scanComplete) {
       showError('Por favor, realize a confirmação facial antes de prosseguir.');
@@ -264,12 +259,21 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
         accept="image/*" 
         className="hidden" 
       />
+      {/* Camera input (forces camera on mobile) */}
       <input 
         type="file" 
         ref={selfieInputRef} 
         onChange={(e) => handleFileChange(e, 'selfie')} 
         accept="image/*" 
         capture="user" 
+        className="hidden" 
+      />
+      {/* Gallery input (allows choosing from photo library on mobile) */}
+      <input 
+        type="file" 
+        ref={selfieGalleryInputRef} 
+        onChange={(e) => handleFileChange(e, 'selfie')} 
+        accept="image/*" 
         className="hidden" 
       />
 
@@ -342,7 +346,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={name}
                       onChange={(e) => handleNameChange(e.target.value)}
                       placeholder="Seu nome completo"
-                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                     {isNameValid && (
@@ -365,7 +369,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="seu@email.com"
-                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                     {isEmailValid && (
@@ -389,7 +393,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={cpf}
                         onChange={(e) => handleCpfChange(e.target.value)}
                         placeholder="000.000.000-00"
-                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
                       {isCpfValid && (
@@ -412,7 +416,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                         value={phone}
                         onChange={(e) => handlePhoneChange(e.target.value)}
                         placeholder="(11) 99999-9999"
-                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                        className="w-full pl-11 pr-10 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                         required
                       />
                       {isPhoneValid && (
@@ -439,7 +443,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                       value={password}
                       onChange={(e) => handlePasswordChange(e.target.value)}
                       placeholder="Crie uma senha de 6 números"
-                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                      className="w-full pl-11 pr-4 py-2.5 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                       required
                     />
                     {isPasswordValid && !strength.label.includes('Óbvia') && (
@@ -683,20 +687,33 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onRegisterSuccess, onBa
                 }
               `}</style>
 
-              <div className="flex gap-3">
-                <button
-                  onClick={startFacialScan}
-                  disabled={isScanning}
-                  className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2"
-                >
-                  <Camera size={16} />
-                  {scanComplete ? 'Alterar Foto' : 'Selecionar Foto'}
-                </button>
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => selfieInputRef.current?.click()}
+                    disabled={isScanning}
+                    className="py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2"
+                  >
+                    <Camera size={16} />
+                    Tirar Foto
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => selfieGalleryInputRef.current?.click()}
+                    disabled={isScanning}
+                    className="py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2"
+                  >
+                    <Upload size={16} />
+                    Galeria
+                  </button>
+                </div>
                 
                 <button
+                  type="button"
                   onClick={handleStep3Submit}
                   disabled={!scanComplete || isScanning}
-                  className="flex-1 py-3 bg-gradient-primary text-[#05120F] font-bold rounded-xl text-xs hover:scale-[1.01] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-gradient-primary text-[#05120F] font-bold rounded-xl text-xs hover:scale-[1.01] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
                 >
                   {isScanning ? 'Analisando...' : 'Confirmar Rosto'}
                   <ArrowRight size={16} />

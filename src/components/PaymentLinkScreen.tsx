@@ -87,7 +87,7 @@ const PaymentLinkScreen: React.FC<PaymentLinkScreenProps> = ({ onBack }) => {
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0,00"
                   step="0.01"
-                  className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                   required
                 />
               </div>
@@ -105,7 +105,7 @@ const PaymentLinkScreen: React.FC<PaymentLinkScreenProps> = ({ onBack }) => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ex: Venda de produto, serviço prestado..."
-                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                   required
                 />
               </div>
@@ -120,7 +120,7 @@ const PaymentLinkScreen: React.FC<PaymentLinkScreenProps> = ({ onBack }) => {
                     key={time}
                     type="button"
                     onClick={() => setExpiration(time)}
-                    className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                    className={`py-2.5 rounded-xl text-xs font-bold text-white border transition-all ${
                       expiration === time 
                         ? 'bg-[#00F2C9]/10 border-[#00F2C9] text-[#00F2C9]' 
                         : 'bg-[#1A1A24] border-white/5 text-gray-400 hover:text-white'

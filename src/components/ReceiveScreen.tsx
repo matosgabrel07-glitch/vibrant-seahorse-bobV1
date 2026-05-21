@@ -293,7 +293,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                   value={amount}
                   onChange={(e) => handleAmountChange(e.target.value)}
                   placeholder="0,00"
-                  className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                   required
                 />
               </div>
@@ -306,7 +306,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Ex: Aluguel, Almoço, etc."
-                className="w-full px-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                className="w-full px-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
               />
             </div>
 
@@ -471,7 +471,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     value={amount}
                     onChange={(e) => handleAmountChange(e.target.value)}
                     placeholder="0,00"
-                    className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
@@ -489,7 +489,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     value={cardName}
                     onChange={(e) => setCardName(e.target.value.toUpperCase())}
                     placeholder="Nome impresso no cartão"
-                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
@@ -507,7 +507,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     value={cardCpf}
                     onChange={(e) => handleCpfChange(e.target.value)}
                     placeholder="000.000.000-00"
-                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
@@ -525,7 +525,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     value={cardNumber}
                     onChange={(e) => handleCardNumberChange(e.target.value)}
                     placeholder="0000 0000 0000 0000"
-                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
@@ -544,7 +544,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       value={cardExpiry}
                       onChange={(e) => handleExpiryChange(e.target.value)}
                       placeholder="MM/AA"
-                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
                     />
                   </div>
@@ -564,7 +564,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       onBlur={() => setIsCvvFocused(false)}
                       placeholder="•••"
                       maxLength={3}
-                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-base md:text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
                     />
                   </div>

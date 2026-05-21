@@ -130,7 +130,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seuemail@gmail.com"
-                  className="w-full pl-11 pr-4 py-3 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-xs focus:outline-none focus:border-[#00F2C9] focus:ring-1 focus:ring-[#00F2C9] transition-all"
+                  className="w-full pl-11 pr-4 py-3 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-xs focus:outline-none focus:border-[#00F2C9] focus:ring-1 focus:ring-[#00F2C9] transition-all"
                   required
                 />
               </div>
@@ -157,7 +157,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, onGoToRegiste
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-12 py-3 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-xs focus:outline-none focus:border-[#00F2C9] focus:ring-1 focus:ring-[#00F2C9] transition-all"
+                  className="w-full pl-11 pr-12 py-3 bg-[#0E1E1B] border border-white/5 rounded-xl text-white text-base md:text-xs focus:outline-none focus:border-[#00F2C9] focus:ring-1 focus:ring-[#00F2C9] transition-all"
                   required
                 />
                 <button
