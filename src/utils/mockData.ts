@@ -45,13 +45,13 @@ const INITIAL_STATE: BankState = {
   },
   balance: 0.00,
   blockedBalance: 0.00,
-  creditLimit: 0.00,
-  creditUsed: 0.00,
-  investedBalance: 0.00,
+  creditLimit: 5000.00, // Limite de crédito disponível para uso
+  creditUsed: 0.00,     // Começa com zero de limite utilizado
+  investedBalance: 0.00, // Começa com zero investido
   transactions: []
 };
 
-const STORAGE_KEY = 'novapay_state';
+const STORAGE_KEY = 'astropay_state_v2';
 
 export const getBankState = (): BankState => {
   const stored = localStorage.getItem(STORAGE_KEY);
