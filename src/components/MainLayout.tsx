@@ -18,6 +18,13 @@ import {
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
+export interface NotificationItem {
+  id: string;
+  title: string;
+  desc: string;
+  time: string;
+}
+
 interface MainLayoutProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
@@ -26,6 +33,8 @@ interface MainLayoutProps {
     name: string;
     avatar: string;
   };
+  notifications: NotificationItem[];
+  onClearNotifications: () => void;
   children: React.ReactNode;
 }
 
@@ -34,6 +43,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({
   setCurrentTab, 
   onLogout, 
   user, 
+  notifications,
+  onClearNotifications,
   children 
 }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -48,12 +59,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({
     { id: 'pagamentos', label: 'Pagamentos', icon: DollarSign },
     { id: 'investimentos', label: 'Investimentos', icon: TrendingUp },
     { id: 'perfil', label: 'Minha Conta', icon: User },
-  ];
-
-  const notifications = [
-    { id: 1, title: 'Pix Recebido', desc: 'Você recebeu R$ 120,00 de Carlos Souza.', time: 'Há 10 min' },
-    { id: 2, title: 'Fatura Fechada', desc: 'Sua fatura de R$ 847,20 está pronta para pagamento.', time: 'Há 2 horas' },
-    { id: 3, title: 'Rendimento Diário', desc: 'Seu CDB rendeu R$ 1,45 hoje.', time: 'Há 5 horas' },
   ];
 
   return (
@@ -147,7 +152,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({
                 className="p-2.5 bg-[#142B26] hover:bg-[#1C3D36] rounded-xl text-gray-300 hover:text-white transition-all relative"
               >
                 <Bell size={18} />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00F2C9] rounded-full animate-pulse"></span>
+                {notifications.length > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00F2C9] rounded-full animate-pulse"></span>
+                )}
               </button>
 
               {/* Notifications Dropdown */}
@@ -155,24 +162,32 @@ const MainLayout: React.FC<MainLayoutProps> = ({
                 <div className="absolute right-0 mt-2 w-80 bg-[#0E1E1B] border border-white/5 rounded-2xl shadow-2xl p-4 z-50 text-left">
                   <div className="flex justify-between items-center mb-3 pb-2 border-b border-white/5">
                     <h4 className="font-bold text-sm text-white">Notificações</h4>
-                    <button 
-                      onClick={() => {
-                        setShowNotifications(false);
-                        showSuccess('Notificações marcadas como lidas!');
-                      }}
-                      className="text-xs text-[#00F2C9] hover:underline"
-                    >
-                      Limpar tudo
-                    </button>
+                    {notifications.length > 0 && (
+                      <button 
+                        onClick={() => {
+                          onClearNotifications();
+                          showSuccess('Notificações limpas com sucesso!');
+                        }}
+                        className="text-xs text-[#00F2C9] hover:underline"
+                      >
+                        Limpar tudo
+                      </button>
+                    )}
                   </div>
                   <div className="space-y-3 max-h-60 overflow-y-auto no-scrollbar">
-                    {notifications.map((n) => (
-                      <div key={n.id} className="p-2.5 hover:bg-white/5 rounded-xl transition-colors">
-                        <p className="text-xs font-bold text-white">{n.title}</p>
-                        <p className="text-[11px] text-gray-400 mt-0.5">{n.desc}</p>
-                        <span className="text-[9px] text-gray-500 mt-1 block">{n.time}</span>
+                    {notifications.length > 0 ? (
+                      notifications.map((n) => (
+                        <div key={n.id} className="p-2.5 hover:bg-white/5 rounded-xl transition-colors">
+                          <p className="text-xs font-bold text-white">{n.title}</p>
+                          <p className="text-[11px] text-gray-400 mt-0.5">{n.desc}</p>
+                          <span className="text-[9px] text-gray-500 mt-1 block">{n.time}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="py-6 text-center text-xs text-gray-500">
+                        Nenhuma notificação recente.
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               )}

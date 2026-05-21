@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import LoginScreen from '@/components/LoginScreen';
 import RegisterScreen from '@/components/RegisterScreen';
 import PinSetupScreen from '@/components/PinSetupScreen';
-import MainLayout from '@/components/MainLayout';
+import MainLayout, { NotificationItem } from '@/components/MainLayout';
 import DashboardScreen from '@/components/DashboardScreen';
 import StatementScreen from '@/components/StatementScreen';
 import TransferScreen from '@/components/TransferScreen';
@@ -14,7 +14,7 @@ import InvestmentsScreen from '@/components/InvestmentsScreen';
 import ProfileScreen from '@/components/ProfileScreen';
 import PaymentLinkScreen from '@/components/PaymentLinkScreen';
 import ReceiveScreen from '@/components/ReceiveScreen';
-import { getBankState, saveBankState, BankState, UserProfile } from '@/utils/mockData';
+import { getBankState, saveBankState, BankState, UserProfile, formatCurrency } from '@/utils/mockData';
 
 const Index = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -22,6 +22,7 @@ const Index = () => {
   const [needsPinSetup, setNeedsPinSetup] = useState(false);
   const [currentTab, setCurrentTab] = useState('dashboard');
   const [state, setState] = useState<BankState | null>(null);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
   // Load state on mount
   useEffect(() => {
@@ -53,6 +54,7 @@ const Index = () => {
     setIsLoggedIn(false);
     setNeedsPinSetup(false);
     setCurrentTab('dashboard');
+    setNotifications([]); // Clear session notifications on logout
   };
 
   const handleRegisterSuccess = (newUser: UserProfile, password?: string) => {
@@ -103,6 +105,17 @@ const Index = () => {
         transactions: [newTx, ...prev.transactions]
       };
     });
+
+    // Add dynamic notification
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        title: 'Pix Enviado',
+        desc: `Transferência de ${formatCurrency(amount)} realizada com sucesso.`,
+        time: 'Agora'
+      },
+      ...prev
+    ]);
   };
 
   const handlePaymentSuccess = (amount: number, title: string) => {
@@ -123,6 +136,17 @@ const Index = () => {
         transactions: [newTx, ...prev.transactions]
       };
     });
+
+    // Add dynamic notification
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        title: 'Pagamento Realizado',
+        desc: `Pagamento de ${formatCurrency(amount)} para "${title}" concluído.`,
+        time: 'Agora'
+      },
+      ...prev
+    ]);
   };
 
   const handleInvestSuccess = (amount: number) => {
@@ -144,6 +168,17 @@ const Index = () => {
         transactions: [newTx, ...prev.transactions]
       };
     });
+
+    // Add dynamic notification
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        title: 'Investimento Realizado',
+        desc: `Aporte de ${formatCurrency(amount)} efetuado com sucesso.`,
+        time: 'Agora'
+      },
+      ...prev
+    ]);
   };
 
   const handleRedeemSuccess = (amount: number) => {
@@ -165,6 +200,17 @@ const Index = () => {
         transactions: [newTx, ...prev.transactions]
       };
     });
+
+    // Add dynamic notification
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        title: 'Resgate Concluído',
+        desc: `Resgate de ${formatCurrency(amount)} creditado em sua conta corrente.`,
+        time: 'Agora'
+      },
+      ...prev
+    ]);
   };
 
   const handleReceiveSuccess = (amount: number, title: string, category: 'Salário' | 'Outros') => {
@@ -185,6 +231,17 @@ const Index = () => {
         transactions: [newTx, ...prev.transactions]
       };
     });
+
+    // Add dynamic notification
+    setNotifications(prev => [
+      {
+        id: `notif-${Date.now()}`,
+        title: 'Pix Recebido',
+        desc: `Você recebeu um Pix de ${formatCurrency(amount)}.`,
+        time: 'Agora'
+      },
+      ...prev
+    ]);
   };
 
   const handleQuickAction = (action: string) => {
@@ -195,6 +252,10 @@ const Index = () => {
     } else {
       setCurrentTab(action);
     }
+  };
+
+  const handleClearNotifications = () => {
+    setNotifications([]);
   };
 
   if (!isLoggedIn) {
@@ -226,6 +287,8 @@ const Index = () => {
       setCurrentTab={setCurrentTab}
       onLogout={handleLogout}
       user={state.user}
+      notifications={notifications}
+      onClearNotifications={handleClearNotifications}
     >
       {currentTab === 'dashboard' && (
         <DashboardScreen
