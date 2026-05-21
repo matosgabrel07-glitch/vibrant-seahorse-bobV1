@@ -163,7 +163,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </div>
 
         {/* Multi-currency Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           {/* BRL Card */}
           <div className="bg-[#0A1715] border border-white/5 rounded-2xl p-5 flex flex-col justify-between min-h-[130px] hover:border-[#00F2C9]/20 transition-all group">
             <div className="flex justify-between items-center">
@@ -207,14 +207,6 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </p>
             </div>
           </div>
-        </div>
-
-        {/* Add Currency Button (Non-functional) */}
-        <div 
-          className="w-full py-3 bg-white/5 border border-white/5 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 mb-8 select-none"
-        >
-          <Plus size={14} className="text-[#00F2C9]" />
-          Adicionar nova moeda
         </div>
 
         {/* Circular Quick Actions */}
