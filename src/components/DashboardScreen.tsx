@@ -168,14 +168,13 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
         </div>
 
-        {/* Add Currency Button */}
-        <button 
-          onClick={() => showSuccess('Funcionalidade de adicionar nova moeda em breve!')}
-          className="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 rounded-2xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2 mb-8"
+        {/* Add Currency Button (Non-functional) */}
+        <div 
+          className="w-full py-3 bg-white/5 border border-white/5 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 mb-8 select-none"
         >
           <Plus size={14} className="text-[#00F2C9]" />
           Adicionar nova moeda
-        </button>
+        </div>
 
         {/* Circular Quick Actions */}
         <div className="grid grid-cols-4 gap-4 pt-6 border-t border-white/5">
