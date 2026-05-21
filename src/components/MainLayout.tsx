@@ -140,7 +140,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
 
           <div className="hidden md:block text-left">
             <h2 className="text-sm font-bold text-gray-400">Olá, {user.name} 👋</h2>
-            <p className="text-xs text-gray-500">Seja bem-vindo ao seu banco premium.</p>
+            <p className="text-xs text-gray-500">Seja bem-vindo à sua conta global AstroPay.</p>
           </div>
 
           {/* Header Actions */}

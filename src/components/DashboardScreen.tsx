@@ -126,7 +126,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   return (
     <div className="space-y-6 text-left">
-      {/* AstroPay Premium Hero Section */}
+      {/* AstroPay Global Hero Section */}
       <div className="bg-gradient-to-b from-[#0E221E] to-[#081613] border border-white/5 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
         {/* Background decorative glow */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#00F2C9]/5 rounded-full blur-[80px] pointer-events-none"></div>
@@ -138,7 +138,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {initials}
             </div>
             <div>
-              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Conta Premium</span>
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Conta Global</span>
               <h3 className="text-xs font-bold text-white">{user.name}</h3>
             </div>
           </div>
