@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -17,7 +17,9 @@ import {
   Smartphone,
   Mail,
   FileText,
-  HelpCircle
+  HelpCircle,
+  Download,
+  Share2
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
@@ -36,6 +38,11 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [recipientName, setRecipientName] = useState('');
+  
+  // Receipt details generated on success
+  const [receiptDate, setReceiptDate] = useState('');
+  const [receiptTime, setReceiptTime] = useState('');
+  const [transactionId, setTransactionId] = useState('');
 
   // Scanner simulation states
   const [showScanner, setShowScanner] = useState(false);
@@ -100,7 +107,7 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
       setIsScanning(false);
       setKeyType('random');
       setPixKey('e5b89c21-7fd7-4e5c-a040-6a7443583d76');
-      setAmount('150.00');
+      setAmount('100.00');
       setRecipientName('AstroPay Merchant S.A.');
       setDescription('Pagamento via QR Code');
       showSuccess('QR Code Pix escaneado com sucesso! 📸');
@@ -132,6 +139,16 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
   const handleConfirm = () => {
     const numericAmount = parseFloat(amount);
     onTransferSuccess(numericAmount, `Pix enviado para ${recipientName}`, description || 'Transferência Pix');
+    
+    // Generate receipt details
+    const now = new Date();
+    setReceiptDate(now.toLocaleDateString('pt-BR'));
+    setReceiptTime(now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    
+    // Generate a realistic Pix End-to-End ID
+    const randomHex = Array.from({ length: 28 }, () => Math.floor(Math.random() * 16).toString(16)).join('').toUpperCase();
+    setTransactionId(`E33600000${now.getFullYear()}${(now.getMonth() + 1).toString().padStart(2, '0')}${now.getDate().toString().padStart(2, '0')}${randomHex.slice(0, 15)}`);
+    
     setStep('success');
   };
 
@@ -141,6 +158,10 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
     setDescription('');
     setRecipientName('');
     setStep('input');
+  };
+
+  const handleDownloadReceipt = () => {
+    showSuccess('Comprovante de Pix salvo na galeria! 📄');
   };
 
   return (
@@ -346,10 +367,60 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
             <p className="text-xs text-gray-400">O dinheiro já está na conta do destinatário.</p>
           </div>
 
-          <div className="bg-[#1A1A24]/50 p-4 rounded-2xl border border-white/5 max-w-xs mx-auto text-left space-y-2">
-            <p className="text-xs text-gray-400">Valor: <strong className="text-white">{formatCurrency(parseFloat(amount))}</strong></p>
-            <p className="text-xs text-gray-400">Para: <strong className="text-white">{recipientName}</strong></p>
-            <p className="text-xs text-gray-400">Data: <strong className="text-white">{new Date().toLocaleDateString('pt-BR')}</strong></p>
+          {/* Highly Professional Pix Receipt */}
+          <div className="bg-[#1A1A24]/80 border border-white/5 rounded-2xl p-5 text-left space-y-4 max-w-md mx-auto shadow-xl">
+            <div className="flex justify-between items-center pb-3 border-b border-white/5">
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Comprovante de Transação</span>
+              <span className="text-[10px] font-bold text-[#00F2C9] bg-[#00F2C9]/10 px-2 py-0.5 rounded-full">Pix</span>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="flex justify-between">
+                <span className="text-gray-400">Valor:</span>
+                <span className="font-black text-[#00F2C9]">{formatCurrency(parseFloat(amount))}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Para:</span>
+                <span className="font-bold text-white">{recipientName}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Chave Pix:</span>
+                <span className="font-mono text-white">{pixKey}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Instituição:</span>
+                <span className="font-bold text-white">AstroPay S.A.</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Data:</span>
+                <span className="font-bold text-white">{receiptDate}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Hora:</span>
+                <span className="font-bold text-white">{receiptTime}</span>
+              </div>
+              <div className="space-y-1 pt-2 border-t border-white/5">
+                <span className="text-[10px] text-gray-500 block">ID da Transação (End-to-End):</span>
+                <span className="text-[10px] font-mono text-gray-300 break-all select-all">{transactionId}</span>
+              </div>
+            </div>
+
+            <div className="flex gap-2 pt-2">
+              <button
+                onClick={handleDownloadReceipt}
+                className="flex-1 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-[11px] font-bold text-white transition-all flex items-center justify-center gap-1.5"
+              >
+                <Download size={12} />
+                Salvar
+              </button>
+              <button
+                onClick={() => showSuccess('Link do comprovante copiado! 📋')}
+                className="flex-1 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-[11px] font-bold text-white transition-all flex items-center justify-center gap-1.5"
+              >
+                <Share2 size={12} />
+                Compartilhar
+              </button>
+            </div>
           </div>
 
           <button
