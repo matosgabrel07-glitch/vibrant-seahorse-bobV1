@@ -22,7 +22,10 @@ import {
   Link2,
   RefreshCw,
   TrendingDown,
-  Wallet
+  Wallet,
+  X,
+  User,
+  ShieldCheck
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -53,6 +56,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onQuickAction
 }) => {
   const [showBalance, setShowBalance] = useState(false);
+  const [showMoreModal, setShowMoreModal] = useState(false);
   
   // Currency Converter States
   const [convertFrom, setConvertFrom] = useState<'BRL' | 'USD'>('BRL');
@@ -113,6 +117,11 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
       setConvertedResult(amt * rate);
     }
     showSuccess('Conversão de moedas simulada com sucesso.');
+  };
+
+  const handleMoreAction = (tab: string) => {
+    setShowMoreModal(false);
+    setCurrentTab(tab);
   };
 
   return (
@@ -243,7 +252,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </button>
 
           <button 
-            onClick={() => onQuickAction('pagamentos')}
+            onClick={() => setShowMoreModal(true)}
             className="flex flex-col items-center gap-2 group"
           >
             <div className="w-12 h-12 rounded-2xl bg-[#142B26] hover:bg-[#00F2C9] text-[#00F2C9] hover:text-[#05120F] border border-white/5 hover:border-transparent flex items-center justify-center transition-all shadow-md">
@@ -436,6 +445,95 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
         )}
       </div>
+
+      {/* Premium 'Mais' Quick Actions Modal */}
+      {showMoreModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#0E1E1B] border border-white/10 rounded-3xl max-w-md w-full p-6 relative overflow-hidden shadow-2xl">
+            {/* Close Button */}
+            <button 
+              onClick={() => setShowMoreModal(false)}
+              className="absolute top-4 right-4 p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+            >
+              <X size={18} />
+            </button>
+
+            {/* Modal Header */}
+            <div className="text-center pb-6 border-b border-white/5">
+              <div className="inline-flex p-3 bg-[#00F2C9]/10 text-[#00F2C9] rounded-2xl mb-3">
+                <Sparkles size={24} />
+              </div>
+              <h3 className="text-lg font-bold text-white">Ações Rápidas</h3>
+              <p className="text-xs text-gray-400">Acesse todos os serviços premium da sua conta global.</p>
+            </div>
+
+            {/* Actions Grid */}
+            <div className="grid grid-cols-2 gap-4 py-6">
+              {/* Pay Bills */}
+              <button
+                onClick={() => handleMoreAction('pagamentos')}
+                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DollarSign size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-white">Pagar Contas</h4>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Boletos e consumo</p>
+                </div>
+              </button>
+
+              {/* Investments */}
+              <button
+                onClick={() => handleMoreAction('investimentos')}
+                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <TrendingUp size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-white">Investimentos</h4>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Rendimento diário</p>
+                </div>
+              </button>
+
+              {/* Cards */}
+              <button
+                onClick={() => handleMoreAction('cartoes')}
+                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <CreditCard size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-white">Meus Cartões</h4>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Físico e virtual</p>
+                </div>
+              </button>
+
+              {/* Profile */}
+              <button
+                onClick={() => handleMoreAction('perfil')}
+                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <User size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-xs text-white">Minha Conta</h4>
+                  <p className="text-[9px] text-gray-500 mt-0.5">Dados e segurança</p>
+                </div>
+              </button>
+            </div>
+
+            {/* Footer */}
+            <div className="pt-4 border-t border-white/5 flex items-center justify-center gap-1.5 text-[10px] text-gray-500">
+              <ShieldCheck size={12} className="text-[#00F2C9]" />
+              <span>Sessão criptografada e segura</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
