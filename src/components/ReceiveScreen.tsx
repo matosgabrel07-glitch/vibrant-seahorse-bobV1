@@ -27,7 +27,7 @@ interface ReceiveScreenProps {
 const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack }) => {
   const [method, setMethod] = useState<'select' | 'pix' | 'card'>('select');
   
-  // Common fields
+  // Common fields (formatted as currency string, e.g., "1.250,00")
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
 
@@ -42,6 +42,26 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   // Pix states
   const [pixGenerated, setPixGenerated] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Currency Formatter for Input
+  const handleAmountChange = (val: string) => {
+    const clean = val.replace(/\D/g, '');
+    if (!clean) {
+      setAmount('');
+      return;
+    }
+    const cents = parseInt(clean, 10);
+    const formatted = (cents / 100).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    setAmount(formatted);
+  };
+
+  const getNumericAmount = (): number => {
+    if (!amount) return 0;
+    return parseFloat(amount.replace(/\./g, '').replace(',', '.')) || 0;
+  };
 
   // Formatters
   const handleCpfChange = (val: string) => {
@@ -93,8 +113,8 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   // Handlers
   const handleGeneratePix = (e: React.FormEvent) => {
     e.preventDefault();
-    const numericAmount = parseFloat(amount);
-    if (isNaN(numericAmount) || numericAmount <= 0) {
+    const numericAmount = getNumericAmount();
+    if (numericAmount <= 0) {
       showError('Por favor, insira um valor válido maior que zero.');
       return;
     }
@@ -103,7 +123,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   };
 
   const handleSimulatePixPayment = () => {
-    const numericAmount = parseFloat(amount);
+    const numericAmount = getNumericAmount();
     onReceiveSuccess(numericAmount, description || 'Pix Recebido', 'Outros');
     showSuccess(`Pagamento Pix de ${formatCurrency(numericAmount)} recebido com sucesso! 💸`);
     handleReset();
@@ -111,8 +131,8 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
 
   const handleCardSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const numericAmount = parseFloat(amount);
-    if (isNaN(numericAmount) || numericAmount <= 0) {
+    const numericAmount = getNumericAmount();
+    if (numericAmount <= 0) {
       showError('Por favor, insira um valor válido maior que zero.');
       return;
     }
@@ -235,11 +255,11 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
               <div className="relative">
                 <span className="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">R$</span>
                 <input
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
+                  onChange={(e) => handleAmountChange(e.target.value)}
                   placeholder="0,00"
-                  step="0.01"
                   className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
                   required
                 />
@@ -297,7 +317,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
           </div>
 
           <div className="bg-[#1A1A24]/50 p-4 rounded-2xl border border-white/5 text-left space-y-2 max-w-xs mx-auto">
-            <p className="text-xs text-gray-400">Valor: <strong className="text-white">{formatCurrency(parseFloat(amount))}</strong></p>
+            <p className="text-xs text-gray-400">Valor: <strong className="text-white">{formatCurrency(getNumericAmount())}</strong></p>
             {description && <p className="text-xs text-gray-400">Descrição: <strong className="text-white">{description}</strong></p>}
           </div>
 
@@ -397,11 +417,11 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                 <div className="relative">
                   <span className="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">R$</span>
                   <input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
+                    onChange={(e) => handleAmountChange(e.target.value)}
                     placeholder="0,00"
-                    step="0.01"
                     className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
