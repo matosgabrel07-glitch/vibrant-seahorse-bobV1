@@ -146,6 +146,27 @@ const Index = () => {
     });
   };
 
+  const handleRedeemSuccess = (amount: number) => {
+    setState(prev => {
+      if (!prev) return null;
+      const newTx = {
+        id: `tx-${Date.now()}`,
+        type: 'entrada' as const,
+        category: 'Investimento' as const,
+        title: 'Resgate de Investimento',
+        amount,
+        date: new Date().toISOString(),
+        status: 'concluido' as const
+      };
+      return {
+        ...prev,
+        balance: prev.balance + amount,
+        investedBalance: prev.investedBalance - amount,
+        transactions: [newTx, ...prev.transactions]
+      };
+    });
+  };
+
   const handleReceiveSuccess = (amount: number, title: string, category: 'Salário' | 'Outros') => {
     setState(prev => {
       if (!prev) return null;
@@ -247,6 +268,7 @@ const Index = () => {
           balance={state.balance}
           investedBalance={state.investedBalance}
           onInvestSuccess={handleInvestSuccess}
+          onRedeemSuccess={handleRedeemSuccess}
         />
       )}
 
