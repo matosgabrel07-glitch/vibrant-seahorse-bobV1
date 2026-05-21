@@ -419,7 +419,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     type="text"
                     value={cardName}
                     onChange={(e) => setCardName(e.target.value.toUpperCase())}
-                    placeholder="JOÃO O SILVA"
+                    placeholder="Nome impresso no cartão"
                     className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
@@ -455,7 +455,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     type="text"
                     value={cardNumber}
                     onChange={(e) => handleCardNumberChange(e.target.value)}
-                    placeholder="5361 4725 6059 8143"
+                    placeholder="0000 0000 0000 0000"
                     className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
@@ -474,7 +474,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       type="text"
                       value={cardExpiry}
                       onChange={(e) => handleExpiryChange(e.target.value)}
-                      placeholder="07/29"
+                      placeholder="MM/AA"
                       className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
                     />
@@ -493,7 +493,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                       onChange={(e) => handleCvvChange(e.target.value)}
                       onFocus={() => setIsCvvFocused(true)}
                       onBlur={() => setIsCvvFocused(false)}
-                      placeholder="780"
+                      placeholder="•••"
                       maxLength={3}
                       className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                       required
