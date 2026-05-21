@@ -18,7 +18,7 @@ import {
   Lock,
   ShieldCheck
 } from 'lucide-react';
-import { UserProfile } from '@/utils/mockData';
+import { UserProfile, formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
 
 interface ProfileScreenProps {
@@ -68,7 +68,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ user, onUpdateUser, onLog
         ...user,
         avatar: newAvatar
       });
-      showSuccess('Foto de perfil atualizada!');
+      showSuccess('Foto de perfil updated!');
     }
   };
 
