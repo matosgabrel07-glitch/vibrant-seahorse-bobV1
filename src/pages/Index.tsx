@@ -314,8 +314,8 @@ const Index = () => {
 
       {currentTab === 'cartoes' && (
         <CardsScreen
-          creditLimit={state.creditLimit}
-          creditUsed={state.creditUsed}
+          userName={state.user.name}
+          balance={state.balance}
         />
       )}
 

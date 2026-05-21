@@ -17,21 +17,18 @@ import { formatCurrency } from '@/utils/mockData';
 import { showSuccess } from '@/utils/toast';
 
 interface CardsScreenProps {
-  creditLimit: number;
-  creditUsed: number;
+  userName: string;
+  balance: number;
 }
 
-const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) => {
+const CardsScreen: React.FC<CardsScreenProps> = ({ userName, balance }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isBlocked, setIsBlocked] = useState(false);
   const [showCardDetails, setShowCardDetails] = useState(false);
 
-  const availableLimit = creditLimit - creditUsed;
-
-  // Donut chart data
+  // Donut chart data representing the pre-paid balance
   const data = [
-    { name: 'Limite Usado', value: creditUsed, color: '#00B0FF' },
-    { name: 'Limite Disponível', value: availableLimit, color: '#00E676' },
+    { name: 'Saldo Disponível', value: balance > 0 ? balance : 0.01, color: '#00E676' },
   ];
 
   const handleBlockToggle = () => {
@@ -40,7 +37,7 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
   };
 
   const handleRequestVirtualCard = () => {
-    showSuccess('Seu novo cartão virtual premium foi gerado com sucesso! 💳');
+    showSuccess('Seu novo cartão virtual pré-pago premium foi gerado com sucesso! 💳');
   };
 
   return (
@@ -63,11 +60,11 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
               <div className="flip-card-front absolute inset-0 bg-gradient-to-br from-[#1A1A24] to-[#0A0A0F] border border-white/10 rounded-2xl p-6 flex flex-col justify-between shadow-2xl">
                 <div className="flex justify-between items-start">
                   <div className="flex items-center gap-2">
-                    <Flame className="text-[#00E676]" size={24} />
-                    <span className="font-black text-sm tracking-tight text-white">NovaPay</span>
+                    <Flame className="text-[#00F2C9]" size={24} />
+                    <span className="font-black text-sm tracking-tight text-white">AstroPay</span>
                   </div>
-                  <span className="text-xs font-bold text-[#00E676] bg-[#00E676]/10 px-2 py-1 rounded-md">
-                    BLACK
+                  <span className="text-xs font-bold text-[#00F2C9] bg-[#00F2C9]/10 px-2.5 py-1 rounded-md">
+                    PRÉ-PAGO
                   </span>
                 </div>
 
@@ -78,7 +75,7 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
                   <div className="flex justify-between items-end">
                     <div>
                       <p className="text-[9px] text-gray-500 uppercase font-bold">Titular</p>
-                      <p className="text-xs font-bold text-white">JOÃO SILVA</p>
+                      <p className="text-xs font-bold text-white truncate max-w-[180px]">{userName.toUpperCase()}</p>
                     </div>
                     <div>
                       <p className="text-[9px] text-gray-500 uppercase font-bold">Validade</p>
@@ -95,7 +92,7 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
                   <div className="bg-white/10 h-8 w-32 rounded px-2 flex items-center">
                     <span className="text-[10px] text-gray-400 font-mono">CVV: {showCardDetails ? '123' : '•••'}</span>
                   </div>
-                  <span className="text-[10px] text-gray-500">NovaPay Premium Card</span>
+                  <span className="text-[10px] text-gray-500">AstroPay Premium Card</span>
                 </div>
               </div>
             </div>
@@ -107,7 +104,7 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
         {/* Limit Usage Donut Chart */}
         <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6 flex flex-col justify-between">
           <div>
-            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Limite de Crédito</h3>
+            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Saldo do Cartão</h3>
             <div className="h-40 relative flex items-center justify-center">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -128,19 +125,19 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ creditLimit, creditUsed }) =>
               </ResponsiveContainer>
               <div className="absolute text-center">
                 <p className="text-[10px] text-gray-500 uppercase font-bold">Disponível</p>
-                <p className="text-sm font-black text-[#00E676]">{formatCurrency(availableLimit)}</p>
+                <p className="text-sm font-black text-[#00E676]">{formatCurrency(balance)}</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-2 pt-4 border-t border-white/5">
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Limite Total:</span>
-              <span className="font-bold text-white">{formatCurrency(creditLimit)}</span>
+              <span className="text-gray-400">Tipo de Cartão:</span>
+              <span className="font-bold text-white">Pré-pago Internacional</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Limite Utilizado:</span>
-              <span className="font-bold text-[#00B0FF]">{formatCurrency(creditUsed)}</span>
+              <span className="text-gray-400">Saldo Vinculado:</span>
+              <span className="font-bold text-[#00E676]">{formatCurrency(balance)}</span>
             </div>
           </div>
         </div>
