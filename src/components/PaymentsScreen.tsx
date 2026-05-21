@@ -5,7 +5,6 @@ import {
   DollarSign, 
   Calendar, 
   CheckCircle2, 
-  AlertCircle, 
   QrCode, 
   ArrowRight,
   Clock,
@@ -23,11 +22,6 @@ interface PaymentsScreenProps {
   balance: number;
   onPaymentSuccess: (amount: number, title: string) => void;
 }
-
-const OPEN_BILLS = [
-  { id: 'bill-1', title: 'Condomínio Edifício Premium', amount: 450.00, dueDate: '15/11/2025', status: 'aberto' },
-  { id: 'bill-2', title: 'Plano de Saúde Unimed', amount: 380.00, dueDate: '20/11/2025', status: 'aberto' },
-];
 
 const PaymentsScreen: React.FC<PaymentsScreenProps> = ({ balance, onPaymentSuccess }) => {
   const [barcode, setBarcode] = useState('');
@@ -72,17 +66,6 @@ const PaymentsScreen: React.FC<PaymentsScreenProps> = ({ balance, onPaymentSucce
 
     // Open PIN confirmation modal
     setPendingPayment({ amount, title: 'Pagamento de Boleto' });
-    setShowPinModal(true);
-  };
-
-  const handlePayBillClick = (bill: typeof OPEN_BILLS[0]) => {
-    if (bill.amount > balance) {
-      showError('Saldo insuficiente para pagar este boleto.');
-      return;
-    }
-
-    // Open PIN confirmation modal
-    setPendingPayment({ amount: bill.amount, title: bill.title });
     setShowPinModal(true);
   };
 
@@ -186,38 +169,6 @@ const PaymentsScreen: React.FC<PaymentsScreenProps> = ({ balance, onPaymentSucce
             )}
           </button>
         </form>
-      </div>
-
-      {/* Open Bills */}
-      <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6">
-        <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Boletos em Aberto</h3>
-        <div className="space-y-3">
-          {OPEN_BILLS.map((bill) => (
-            <div key={bill.id} className="flex items-center justify-between p-4 bg-[#1A1A24]/50 border border-white/5 rounded-2xl">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-amber-500/10 text-amber-400 rounded-xl">
-                  <AlertCircle size={18} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white">{bill.title}</p>
-                  <p className="text-[10px] text-gray-500">Vence em {bill.dueDate}</p>
-                </div>
-              </div>
-
-              <div className="text-right flex items-center gap-3">
-                <div>
-                  <p className="text-xs font-bold text-white">{formatCurrency(bill.amount)}</p>
-                </div>
-                <button
-                  onClick={() => handlePayBillClick(bill)}
-                  className="px-3 py-1.5 bg-[#00F2C9] text-[#0A0A0F] font-bold rounded-lg text-[10px] hover:scale-105 transition-all"
-                >
-                  Pagar
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Simulated Camera Scanner Modal */}
