@@ -113,3 +113,43 @@
 .flip-card-back {
   transform: rotateY(180deg);
 }
+
+/* Premium Sonner Toast Customization */
+[data-sonner-toast] {
+  background: rgba(14, 30, 27, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(0, 242, 201, 0.2) !important;
+  color: #ffffff !important;
+  border-radius: 16px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  box-shadow: 0 12px 40px -12px rgba(0, 242, 201, 0.25) !important;
+  padding: 14px 18px !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  border-color: rgba(0, 242, 201, 0.4) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-icon] {
+  color: #00F2C9 !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  border-color: rgba(244, 63, 94, 0.4) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-icon] {
+  color: #f43f5e !important;
+}
+
+[data-sonner-toast] [data-title] {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+[data-sonner-toast] [data-description] {
+  color: #9CA3AF !important;
+  font-size: 11px !important;
+}
+</dyad-css>
