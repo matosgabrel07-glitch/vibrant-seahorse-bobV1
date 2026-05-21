@@ -36,10 +36,6 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ userName, balance }) => {
     showSuccess(isBlocked ? 'Cartão desbloqueado com sucesso! 🔓' : 'Cartão bloqueado temporariamente! 🔒');
   };
 
-  const handleRequestVirtualCard = () => {
-    showSuccess('Seu novo cartão virtual pré-pago premium foi gerado com sucesso! 💳');
-  };
-
   return (
     <div className="space-y-6 text-left">
       {/* Header */}
@@ -144,7 +140,7 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ userName, balance }) => {
       </div>
 
       {/* Card Controls */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           onClick={handleBlockToggle}
           className="p-4 bg-[#13131A] hover:bg-[#1A1A26] border border-white/5 rounded-2xl flex items-center gap-3 transition-all"
@@ -168,19 +164,6 @@ const CardsScreen: React.FC<CardsScreenProps> = ({ userName, balance }) => {
           <div className="text-left">
             <p className="text-xs font-bold text-white">{showCardDetails ? 'Ocultar Dados' : 'Ver Dados do Cartão'}</p>
             <p className="text-[10px] text-gray-500">Mostrar número e CVV</p>
-          </div>
-        </button>
-
-        <button
-          onClick={handleRequestVirtualCard}
-          className="p-4 bg-[#13131A] hover:bg-[#1A1A26] border border-white/5 rounded-2xl flex items-center gap-3 transition-all"
-        >
-          <div className="p-2.5 bg-purple-500/10 text-purple-400 rounded-xl">
-            <Plus size={18} />
-          </div>
-          <div className="text-left">
-            <p className="text-xs font-bold text-white">Criar Cartão Virtual</p>
-            <p className="text-[10px] text-gray-500">Para compras online seguras</p>
           </div>
         </button>
       </div>
