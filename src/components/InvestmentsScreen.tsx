@@ -22,6 +22,13 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'rec
 import { formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
 
+interface InvestmentsScreenProps {
+  balance: number;
+  investedBalance: number;
+  onInvestSuccess: (amount: number) => void;
+  onRedeemSuccess: (amount: number) => void;
+}
+
 const INVESTMENT_PRODUCTS = [
   { 
     id: 'tesouro', 
@@ -206,7 +213,7 @@ const InvestmentsScreen: React.FC<InvestmentsScreenProps> = ({
       else if (counts['Arrojado'] && counts['Arrojado'] >= 2) finalProfile = 'Arrojado';
 
       setInvestorProfile(finalProfile);
-      showSuccess(`Perfil de Investidor definido como: ${finalProfile}! 🎯`);
+      showSuccess(`Análise concluída: Seu perfil de investidor foi definido como ${finalProfile}.`);
       setShowQuizModal(false);
     }
   };
