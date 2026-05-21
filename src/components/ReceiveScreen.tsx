@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   QrCode, 
   CreditCard, 
@@ -14,7 +14,9 @@ import {
   Lock,
   ArrowDownLeft,
   ShieldCheck,
-  Flame
+  Flame,
+  RefreshCw,
+  Wifi
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
@@ -25,9 +27,9 @@ interface ReceiveScreenProps {
 }
 
 const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack }) => {
-  const [method, setMethod] = useState<'select' | 'pix' | 'card'>('select');
+  const [method, setMethod] = useState<'select' | 'pix' | 'card' | 'processing'>('select');
   
-  // Common fields (formatted as currency string, e.g., "1.250,00")
+  // Common fields
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
 
@@ -42,6 +44,36 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   // Pix states
   const [pixGenerated, setPixGenerated] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Processing states
+  const [processingStep, setProcessingStep] = useState(0);
+  const processingSteps = [
+    "Iniciando conexão segura SSL de 256 bits...",
+    "Criptografando dados do cartão (PCI-DSS)...",
+    "Autenticando com o banco emissor...",
+    "Processando transação financeira..."
+  ];
+
+  useEffect(() => {
+    if (method === 'processing') {
+      const interval = setInterval(() => {
+        setProcessingStep((prev) => {
+          if (prev < processingSteps.length - 1) {
+            return prev + 1;
+          } else {
+            clearInterval(interval);
+            // Complete transaction
+            const numericAmount = getNumericAmount();
+            onReceiveSuccess(numericAmount, `Recebido via Bradesco Black - ${cardName}`, 'Salário');
+            showSuccess(`Transação aprovada! ${formatCurrency(numericAmount)} adicionado ao seu saldo. 💳`);
+            handleReset();
+            return 0;
+          }
+        });
+      }, 1500);
+      return () => clearInterval(interval);
+    }
+  }, [method]);
 
   // Currency Formatter for Input
   const handleAmountChange = (val: string) => {
@@ -158,10 +190,9 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
       return;
     }
 
-    // Simulate successful card charge
-    onReceiveSuccess(numericAmount, `Recebido via Bradesco Black - ${cardName}`, 'Salário');
-    showSuccess(`Transação aprovada! ${formatCurrency(numericAmount)} adicionado ao seu saldo. 💳`);
-    handleReset();
+    // Switch to high-tech processing screen
+    setMethod('processing');
+    setProcessingStep(0);
   };
 
   const handleCopyPix = () => {
@@ -189,29 +220,31 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   return (
     <div className="space-y-6 text-left max-w-xl mx-auto">
       {/* Header */}
-      <div className="flex items-center gap-3">
-        {method !== 'select' ? (
-          <button 
-            onClick={() => { if (pixGenerated) setPixGenerated(false); else setMethod('select'); }}
-            className="p-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-gray-400 hover:text-white transition-all"
-          >
-            <ArrowLeft size={16} />
-          </button>
-        ) : (
-          onBack && (
+      {method !== 'processing' && (
+        <div className="flex items-center gap-3">
+          {method !== 'select' ? (
             <button 
-              onClick={onBack}
+              onClick={() => { if (pixGenerated) setPixGenerated(false); else setMethod('select'); }}
               className="p-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-gray-400 hover:text-white transition-all"
             >
               <ArrowLeft size={16} />
             </button>
-          )
-        )}
-        <div>
-          <h2 className="text-2xl font-black text-white">Receber Pagamento</h2>
-          <p className="text-xs text-gray-400">Escolha como deseja receber seus fundos com segurança.</p>
+          ) : (
+            onBack && (
+              <button 
+                onClick={onBack}
+                className="p-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-gray-400 hover:text-white transition-all"
+              >
+                <ArrowLeft size={16} />
+              </button>
+            )
+          )}
+          <div>
+            <h2 className="text-2xl font-black text-white">Receber Pagamento</h2>
+            <p className="text-xs text-gray-400">Escolha como deseja receber seus fundos com segurança.</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Method Selection */}
       {method === 'select' && (
@@ -367,6 +400,22 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                     }`}>
                       {getCardBrand()}
                     </span>
+                  </div>
+
+                  {/* Chip and Contactless Icons */}
+                  <div className="flex items-center justify-between -mt-2">
+                    {/* Simulated Gold Chip */}
+                    <div className="w-9 h-7 bg-gradient-to-br from-amber-300 to-amber-500 rounded-md border border-amber-600/30 relative overflow-hidden">
+                      <div className="absolute inset-0 grid grid-cols-3 gap-0.5 p-0.5 opacity-40">
+                        <div className="border-r border-b border-black/20"></div>
+                        <div className="border-r border-b border-black/20"></div>
+                        <div className="border-b border-black/20"></div>
+                        <div className="border-r border-black/20"></div>
+                        <div className="border-r border-black/20"></div>
+                        <div></div>
+                      </div>
+                    </div>
+                    <Wifi className="text-white/40 rotate-90" size={18} />
                   </div>
 
                   <div className="space-y-3">
@@ -537,6 +586,58 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
                 <span>PCI-DSS Compliant & Criptografia SSL de 256 bits</span>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* High-tech Simulated Processing Screen */}
+      {method === 'processing' && (
+        <div className="bg-[#13131A] border border-white/5 rounded-3xl p-8 text-center space-y-6 py-12 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#00B0FF]/5 to-transparent pointer-events-none"></div>
+          
+          <div className="relative w-24 h-24 mx-auto flex items-center justify-center">
+            {/* Outer spinning ring */}
+            <div className="absolute inset-0 border-4 border-[#00B0FF]/20 border-t-[#00B0FF] rounded-full animate-spin"></div>
+            {/* Inner pulsing shield */}
+            <div className="p-4 bg-[#00B0FF]/10 text-[#00B0FF] rounded-full animate-pulse">
+              <ShieldCheck size={32} />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-xl font-black text-white">Processando Pagamento</h3>
+            <p className="text-xs text-gray-400 max-w-xs mx-auto">
+              Por favor, não feche esta página ou atualize o navegador.
+            </p>
+          </div>
+
+          {/* Dynamic Step Indicator */}
+          <div className="bg-[#1A1A24] border border-white/5 rounded-2xl p-4 max-w-sm mx-auto text-left space-y-3">
+            {processingSteps.map((stepText, idx) => {
+              const isCompleted = processingStep > idx;
+              const isCurrent = processingStep === idx;
+              return (
+                <div key={idx} className="flex items-center gap-3 text-xs transition-all duration-300">
+                  <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                    isCompleted ? 'bg-emerald-500/20 text-emerald-400' :
+                    isCurrent ? 'bg-[#00B0FF]/20 text-[#00B0FF] animate-pulse' : 'bg-white/5 text-gray-600'
+                  }`}>
+                    {isCompleted ? '✓' : isCurrent ? <RefreshCw size={10} className="animate-spin" /> : idx + 1}
+                  </div>
+                  <span className={`font-medium ${
+                    isCompleted ? 'text-gray-400 line-through' :
+                    isCurrent ? 'text-white font-bold' : 'text-gray-600'
+                  }`}>
+                    {stepText}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-4 border-t border-white/5 flex items-center justify-center gap-2 text-[10px] text-gray-500">
+            <Lock size={12} className="text-[#00B0FF]" />
+            <span>Sua transação está protegida por criptografia de ponta a ponta.</span>
           </div>
         </div>
       )}
