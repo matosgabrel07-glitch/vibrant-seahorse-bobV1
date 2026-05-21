@@ -43,9 +43,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ user, onUpdateUser, onLog
     { id: 2, name: 'MacBook Pro 14"', location: 'São Paulo, BR', active: false }
   ]);
 
-  // Simulated Account Limits
+  // Simulated Account Limits - Set to 0 as requested since the account has never been moved
   const dailyTransferLimit = 5000;
-  const [usedLimit, setUsedLimit] = useState(1250);
+  const [usedLimit, setUsedLimit] = useState(0);
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
