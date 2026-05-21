@@ -129,10 +129,11 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
       showError('Saldo insuficiente para realizar esta transferência.');
       return;
     }
-
-    if (!recipientName) {
-      setRecipientName(pixKey.includes('@') ? 'Contato Externo' : 'Destinatário Pix');
+    if (!recipientName.trim()) {
+      showError('Por favor, insira o nome do destinatário.');
+      return;
     }
+
     setStep('review');
   };
 
@@ -226,6 +227,24 @@ const TransferScreen: React.FC<TransferScreenProps> = ({ balance, onTransferSucc
                   onChange={(e) => handlePixKeyChange(e.target.value)}
                   placeholder={placeholders[keyType]}
                   className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                />
+              </div>
+            </div>
+
+            {/* Recipient Name Input */}
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Nome do Destinatário</label>
+              <div className="relative">
+                <span className="absolute left-4 top-3.5 text-gray-500">
+                  <User size={16} />
+                </span>
+                <input
+                  type="text"
+                  value={recipientName}
+                  onChange={(e) => setRecipientName(e.target.value)}
+                  placeholder="Ex: João da Silva, Mercado Central, etc."
+                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00F2C9] transition-all"
+                  required
                 />
               </div>
             </div>
