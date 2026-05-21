@@ -102,7 +102,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
                 onClick={() => setCurrentTab(item.id)}
                 className={`w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300 ${
                   isActive 
-                    ? 'bg-gradient-primary text-[#020a08] shadow-xl shadow-[#00F2C9]/15 scale-[1.02]' 
+                    ? 'bg-[#00D2FF] text-[#020a08] shadow-xl shadow-[#00D2FF]/20 scale-[1.02]' 
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
