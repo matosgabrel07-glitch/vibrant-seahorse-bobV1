@@ -55,13 +55,13 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   // Chart data preparation (last 7 days of transactions)
   const chartData = [
-    { name: 'Seg', Gastos: 120 },
-    { name: 'Ter', Gastos: 340 },
-    { name: 'Qua', Gastos: 89 },
-    { name: 'Qui', Gastos: 210 },
-    { name: 'Sex', Gastos: 450 },
-    { name: 'Sáb', Gastos: 180 },
-    { name: 'Dom', Gastos: 95 },
+    { name: 'Seg', Gastos: 0 },
+    { name: 'Ter', Gastos: 0 },
+    { name: 'Qua', Gastos: 0 },
+    { name: 'Qui', Gastos: 0 },
+    { name: 'Sex', Gastos: 0 },
+    { name: 'Sáb', Gastos: 0 },
+    { name: 'Dom', Gastos: 0 },
   ];
 
   const categoryColors: Record<string, string> = {
@@ -140,7 +140,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <div className="mt-4">
               <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Saldo disponível</p>
               <p className="text-xl font-bold text-white mt-1">
-                {showBalance ? formatCurrency(balance - blockedBalance) : '••••••'}
+                {showBalance ? formatCurrency(balance) : '••••••'}
               </p>
             </div>
           </div>
@@ -162,7 +162,7 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <div className="mt-4">
               <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Saldo disponível</p>
               <p className="text-xl font-bold text-white mt-1">
-                {showBalance ? '$ 404,43' : '••••••'}
+                {showBalance ? '$ 0,00' : '••••••'}
               </p>
             </div>
           </div>
