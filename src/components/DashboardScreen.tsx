@@ -448,23 +448,23 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
       {/* Premium 'Mais' Quick Actions Modal */}
       {showMoreModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-[#0E1E1B] border border-white/10 rounded-3xl max-w-md w-full p-6 relative overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 transition-all duration-300">
+          <div className="bg-[#0E1E1B]/95 border border-white/10 rounded-[32px] max-w-md w-full p-8 relative overflow-hidden shadow-2xl backdrop-filter backdrop-blur-xl animate-fade-in">
             {/* Close Button */}
             <button 
               onClick={() => setShowMoreModal(false)}
-              className="absolute top-4 right-4 p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+              className="absolute top-6 right-6 p-2 bg-white/5 hover:bg-white/10 rounded-full text-gray-400 hover:text-white transition-all duration-200"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
 
             {/* Modal Header */}
             <div className="text-center pb-6 border-b border-white/5">
-              <div className="inline-flex p-3 bg-[#00F2C9]/10 text-[#00F2C9] rounded-2xl mb-3">
-                <Sparkles size={24} />
+              <div className="inline-flex p-4 bg-[#00F2C9]/10 text-[#00F2C9] rounded-3xl mb-4 shadow-lg shadow-[#00F2C9]/5">
+                <Sparkles size={28} />
               </div>
-              <h3 className="text-lg font-bold text-white">Ações Rápidas</h3>
-              <p className="text-xs text-gray-400">Acesse todos os serviços premium da sua conta global.</p>
+              <h3 className="text-xl font-black text-white tracking-tight">Ações Rápidas</h3>
+              <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">Acesse todos os serviços premium da sua conta global.</p>
             </div>
 
             {/* Actions Grid */}
@@ -472,64 +472,64 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {/* Pay Bills */}
               <button
                 onClick={() => handleMoreAction('pagamentos')}
-                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+                className="p-5 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all duration-300 group space-y-4 shadow-md hover:shadow-lg hover:shadow-[#00F2C9]/5"
               >
-                <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DollarSign size={20} />
+                <div className="w-11 h-11 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <DollarSign size={22} />
                 </div>
                 <div>
                   <h4 className="font-bold text-xs text-white">Pagar Contas</h4>
-                  <p className="text-[9px] text-gray-500 mt-0.5">Boletos e consumo</p>
+                  <p className="text-[10px] text-gray-500 mt-1">Boletos e consumo</p>
                 </div>
               </button>
 
               {/* Investments */}
               <button
                 onClick={() => handleMoreAction('investimentos')}
-                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+                className="p-5 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all duration-300 group space-y-4 shadow-md hover:shadow-lg hover:shadow-[#00F2C9]/5"
               >
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <TrendingUp size={20} />
+                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <TrendingUp size={22} />
                 </div>
                 <div>
                   <h4 className="font-bold text-xs text-white">Investimentos</h4>
-                  <p className="text-[9px] text-gray-500 mt-0.5">Rendimento diário</p>
+                  <p className="text-[10px] text-gray-500 mt-1">Rendimento diário</p>
                 </div>
               </button>
 
               {/* Cards */}
               <button
                 onClick={() => handleMoreAction('cartoes')}
-                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+                className="p-5 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all duration-300 group space-y-4 shadow-md hover:shadow-lg hover:shadow-[#00F2C9]/5"
               >
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <CreditCard size={20} />
+                <div className="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <CreditCard size={22} />
                 </div>
                 <div>
                   <h4 className="font-bold text-xs text-white">Meus Cartões</h4>
-                  <p className="text-[9px] text-gray-500 mt-0.5">Físico e virtual</p>
+                  <p className="text-[10px] text-gray-500 mt-1">Físico e virtual</p>
                 </div>
               </button>
 
               {/* Profile */}
               <button
                 onClick={() => handleMoreAction('perfil')}
-                className="p-4 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all group space-y-3"
+                className="p-5 bg-[#05120F] hover:bg-[#142B26] border border-white/5 hover:border-[#00F2C9]/30 rounded-2xl text-left transition-all duration-300 group space-y-4 shadow-md hover:shadow-lg hover:shadow-[#00F2C9]/5"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <User size={20} />
+                <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <User size={22} />
                 </div>
                 <div>
                   <h4 className="font-bold text-xs text-white">Minha Conta</h4>
-                  <p className="text-[9px] text-gray-500 mt-0.5">Dados e segurança</p>
+                  <p className="text-[10px] text-gray-500 mt-1">Dados e segurança</p>
                 </div>
               </button>
             </div>
 
             {/* Footer */}
-            <div className="pt-4 border-t border-white/5 flex items-center justify-center gap-1.5 text-[10px] text-gray-500">
-              <ShieldCheck size={12} className="text-[#00F2C9]" />
-              <span>Sessão criptografada e segura</span>
+            <div className="pt-4 border-t border-white/5 flex items-center justify-center gap-2 text-[10px] text-gray-500">
+              <ShieldCheck size={14} className="text-[#00F2C9] drop-shadow-[0_0_4px_rgba(0,242,201,0.3)]" />
+              <span className="font-medium tracking-wide">Sessão criptografada e segura</span>
             </div>
           </div>
         </div>
