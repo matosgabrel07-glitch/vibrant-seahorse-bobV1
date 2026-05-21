@@ -12,7 +12,9 @@ import {
   FileText, 
   Calendar, 
   Lock,
-  ArrowDownLeft
+  ArrowDownLeft,
+  ShieldCheck,
+  Flame
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/mockData';
 import { showSuccess, showError } from '@/utils/toast';
@@ -35,6 +37,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   const [cardNumber, setCardNumber] = useState('');
   const [cardExpiry, setCardExpiry] = useState('');
   const [cardCvv, setCardCvv] = useState('');
+  const [isCvvFocused, setIsCvvFocused] = useState(false);
 
   // Pix states
   const [pixGenerated, setPixGenerated] = useState(false);
@@ -75,6 +78,15 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
   const handleCvvChange = (val: string) => {
     const clean = val.replace(/\D/g, '').slice(0, 3);
     setCardCvv(clean);
+  };
+
+  // Detect Card Brand
+  const getCardBrand = () => {
+    const cleanNum = cardNumber.replace(/\s/g, '');
+    if (cleanNum.startsWith('4')) return 'Visa';
+    if (cleanNum.startsWith('5')) return 'Mastercard';
+    if (cleanNum.startsWith('3')) return 'Amex';
+    return 'AstroPay';
   };
 
   // Handlers
@@ -147,6 +159,7 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
     setCardExpiry('');
     setCardCvv('');
     setPixGenerated(false);
+    setIsCvvFocused(false);
   };
 
   return (
@@ -304,126 +317,188 @@ const ReceiveScreen: React.FC<ReceiveScreenProps> = ({ onReceiveSuccess, onBack 
 
       {/* Card Flow */}
       {method === 'card' && (
-        <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6">
-          <form onSubmit={handleCardSubmit} className="space-y-5">
-            {/* Amount */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Valor a Cobrar</label>
-              <div className="relative">
-                <span className="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">R$</span>
-                <input
-                  type="number"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  placeholder="0,00"
-                  step="0.01"
-                  className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
-                  required
-                />
+        <div className="space-y-6">
+          {/* Interactive Virtual Card Preview */}
+          <div className="flex flex-col items-center justify-center bg-[#13131A] border border-white/5 rounded-3xl p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#00B0FF]/5 rounded-full blur-[40px] pointer-events-none"></div>
+            
+            <div className={`flip-card w-full max-w-[340px] h-[200px] ${isCvvFocused ? 'flipped' : ''}`}>
+              <div className="flip-card-inner w-full h-full relative duration-500">
+                {/* Front Side */}
+                <div className="flip-card-front absolute inset-0 bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl">
+                  <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-2">
+                      <Flame className="text-[#00F2C9]" size={20} />
+                      <span className="font-black text-xs tracking-tight text-white">AstroPay</span>
+                    </div>
+                    <span className="text-[9px] font-bold text-[#00B0FF] bg-[#00B0FF]/10 px-2 py-0.5 rounded-md uppercase tracking-wider">
+                      {getCardBrand()}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    <p className="text-base font-mono tracking-widest text-white">
+                      {cardNumber || '•••• •••• •••• ••••'}
+                    </p>
+                    <div className="flex justify-between items-end">
+                      <div>
+                        <p className="text-[8px] text-gray-500 uppercase font-bold">Titular</p>
+                        <p className="text-xs font-bold text-white truncate max-w-[160px]">
+                          {cardName || 'NOME DO TITULAR'}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[8px] text-gray-500 uppercase font-bold">Validade</p>
+                        <p className="text-xs font-bold text-white">{cardExpiry || 'MM/AA'}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Back Side */}
+                <div className="flip-card-back absolute inset-0 bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-white/10 rounded-2xl p-5 flex flex-col justify-between shadow-2xl">
+                  <div className="w-full h-8 bg-black -mx-5 mt-1"></div>
+                  <div className="flex justify-between items-center mt-2">
+                    <div className="bg-white/10 h-7 w-24 rounded px-2 flex items-center justify-end">
+                      <span className="text-[10px] text-white font-mono tracking-wider">{cardCvv || '•••'}</span>
+                    </div>
+                    <span className="text-[8px] text-gray-500">AstroPay Secure Card</span>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Cardholder Name */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Nome do Titular (Como no cartão)</label>
-              <div className="relative">
-                <span className="absolute left-4 top-3.5 text-gray-500">
-                  <User size={16} />
-                </span>
-                <input
-                  type="text"
-                  value={cardName}
-                  onChange={(e) => setCardName(e.target.value.toUpperCase())}
-                  placeholder="JOÃO O SILVA"
-                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Cardholder CPF */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">CPF do Titular</label>
-              <div className="relative">
-                <span className="absolute left-4 top-3.5 text-gray-500">
-                  <FileText size={16} />
-                </span>
-                <input
-                  type="text"
-                  value={cardCpf}
-                  onChange={(e) => handleCpfChange(e.target.value)}
-                  placeholder="000.000.000-00"
-                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Card Number */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Número do Cartão</label>
-              <div className="relative">
-                <span className="absolute left-4 top-3.5 text-gray-500">
-                  <CreditCard size={16} />
-                </span>
-                <input
-                  type="text"
-                  value={cardNumber}
-                  onChange={(e) => handleCardNumberChange(e.target.value)}
-                  placeholder="4532 7812 9012 3456"
-                  className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Expiry & CVV */}
-            <div className="grid grid-cols-2 gap-4">
+          {/* Form */}
+          <div className="bg-[#13131A] border border-white/5 rounded-3xl p-6">
+            <form onSubmit={handleCardSubmit} className="space-y-5">
+              {/* Amount */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Validade</label>
+                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Valor a Cobrar</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">R$</span>
+                  <input
+                    type="number"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    placeholder="0,00"
+                    step="0.01"
+                    className="w-full pl-10 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Cardholder Name */}
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Nome do Titular (Como no cartão)</label>
                 <div className="relative">
                   <span className="absolute left-4 top-3.5 text-gray-500">
-                    <Calendar size={16} />
+                    <User size={16} />
                   </span>
                   <input
                     type="text"
-                    value={cardExpiry}
-                    onChange={(e) => handleExpiryChange(e.target.value)}
-                    placeholder="MM/AA"
+                    value={cardName}
+                    onChange={(e) => setCardName(e.target.value.toUpperCase())}
+                    placeholder="JOÃO O SILVA"
                     className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
               </div>
 
+              {/* Cardholder CPF */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">CVV</label>
+                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">CPF do Titular</label>
                 <div className="relative">
                   <span className="absolute left-4 top-3.5 text-gray-500">
-                    <Lock size={16} />
+                    <FileText size={16} />
                   </span>
                   <input
-                    type="password"
-                    value={cardCvv}
-                    onChange={(e) => handleCvvChange(e.target.value)}
-                    placeholder="123"
-                    maxLength={3}
+                    type="text"
+                    value={cardCpf}
+                    onChange={(e) => handleCpfChange(e.target.value)}
+                    placeholder="000.000.000-00"
                     className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
                     required
                   />
                 </div>
               </div>
-            </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full py-3.5 bg-gradient-primary text-[#05120F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2"
-            >
-              Confirmar e Cobrar Cartão
-              <Sparkles size={16} />
-            </button>
-          </form>
+              {/* Card Number */}
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Número do Cartão</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-3.5 text-gray-500">
+                    <CreditCard size={16} />
+                  </span>
+                  <input
+                    type="text"
+                    value={cardNumber}
+                    onChange={(e) => handleCardNumberChange(e.target.value)}
+                    placeholder="4532 7812 9012 3456"
+                    className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Expiry & CVV */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Validade</label>
+                  <div className="relative">
+                    <span className="absolute left-4 top-3.5 text-gray-500">
+                      <Calendar size={16} />
+                    </span>
+                    <input
+                      type="text"
+                      value={cardExpiry}
+                      onChange={(e) => handleExpiryChange(e.target.value)}
+                      placeholder="MM/AA"
+                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">CVV</label>
+                  <div className="relative">
+                    <span className="absolute left-4 top-3.5 text-gray-500">
+                      <Lock size={16} />
+                    </span>
+                    <input
+                      type="password"
+                      value={cardCvv}
+                      onChange={(e) => handleCvvChange(e.target.value)}
+                      onFocus={() => setIsCvvFocused(true)}
+                      onBlur={() => setIsCvvFocused(false)}
+                      placeholder="123"
+                      maxLength={3}
+                      className="w-full pl-11 pr-4 py-3 bg-[#1A1A24] border border-white/5 rounded-xl text-white text-sm focus:outline-none focus:border-[#00B0FF] transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                className="w-full py-3.5 bg-gradient-primary text-[#05120F] font-bold rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2"
+              >
+                Confirmar e Cobrar Cartão
+                <Sparkles size={16} />
+              </button>
+
+              {/* Security Trust Badges */}
+              <div className="flex items-center justify-center gap-2 pt-4 border-t border-white/5 text-[10px] text-gray-500">
+                <ShieldCheck size={14} className="text-[#00F2C9]" />
+                <span>PCI-DSS Compliant & Criptografia SSL de 256 bits</span>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>
