@@ -94,13 +94,13 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
           
           <div className="flex items-center gap-2.5">
-            <button 
-              onClick={() => showSuccess('Você resgatou seu bônus de 5 USD! 💵')}
-              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#00F2C9]/10 to-[#00B0FF]/10 hover:from-[#00F2C9]/20 hover:to-[#00B0FF]/20 border border-[#00F2C9]/20 hover:border-[#00F2C9]/40 rounded-xl text-xs font-bold text-[#00F2C9] transition-all shadow-lg"
+            {/* Non-functional decorative badge */}
+            <div 
+              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#00F2C9]/10 to-[#00B0FF]/10 border border-[#00F2C9]/20 rounded-xl text-xs font-bold text-[#00F2C9] shadow-lg select-none"
             >
               <Gift size={14} />
               Ganhe 5 USD
-            </button>
+            </div>
             <button 
               onClick={() => setShowBalance(!showBalance)}
               className="p-2.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-gray-300 hover:text-white transition-all"
