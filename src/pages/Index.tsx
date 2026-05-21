@@ -208,6 +208,7 @@ const Index = () => {
     >
       {currentTab === 'dashboard' && (
         <DashboardScreen
+          user={state.user}
           balance={state.balance}
           blockedBalance={state.blockedBalance}
           transactions={state.transactions}

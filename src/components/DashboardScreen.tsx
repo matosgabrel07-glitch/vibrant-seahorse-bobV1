@@ -19,7 +19,10 @@ import {
   ArrowUp,
   ArrowDown,
   Gift,
-  Link2
+  Link2,
+  RefreshCw,
+  TrendingDown,
+  Wallet
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -29,10 +32,11 @@ import {
   Tooltip, 
   ResponsiveContainer 
 } from 'recharts';
-import { Transaction, formatCurrency, formatDate } from '@/utils/mockData';
-import { showSuccess } from '@/utils/toast';
+import { Transaction, formatCurrency, formatDate, UserProfile } from '@/utils/mockData';
+import { showSuccess, showError } from '@/utils/toast';
 
 interface DashboardScreenProps {
+  user: UserProfile;
   balance: number;
   blockedBalance: number;
   transactions: Transaction[];
@@ -41,17 +45,37 @@ interface DashboardScreenProps {
 }
 
 const DashboardScreen: React.FC<DashboardScreenProps> = ({
+  user,
   balance,
   blockedBalance,
   transactions,
   setCurrentTab,
   onQuickAction
 }) => {
-  // Set showBalance to false by default so it starts hidden
   const [showBalance, setShowBalance] = useState(false);
+  
+  // Currency Converter States
+  const [convertFrom, setConvertFrom] = useState<'BRL' | 'USD'>('BRL');
+  const [convertAmount, setConvertAmount] = useState('');
+  const [convertedResult, setConvertedResult] = useState<number | null>(null);
 
-  // Calculate monthly summary
   const recentTransactions = transactions.slice(0, 5);
+
+  // Extract initials dynamically
+  const initials = user.name
+    .split(' ')
+    .map(n => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
+  // Simulated Live Exchange Rates
+  const exchangeRates = [
+    { coin: 'USD / BRL', rate: 'R$ 5,12', change: '+0.45%', up: true },
+    { coin: 'EUR / BRL', rate: 'R$ 5,48', change: '-0.12%', up: false },
+    { coin: 'GBP / BRL', rate: 'R$ 6,52', change: '+0.28%', up: true },
+    { coin: 'BTC / BRL', rate: 'R$ 342.150', change: '+3.14%', up: true },
+  ];
 
   // Chart data preparation (last 7 days of transactions)
   const chartData = [
@@ -74,6 +98,23 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
     Outros: 'bg-gray-500/10 text-gray-400',
   };
 
+  const handleConvert = (e: React.FormEvent) => {
+    e.preventDefault();
+    const amt = parseFloat(convertAmount);
+    if (isNaN(amt) || amt <= 0) {
+      showError('Por favor, insira um valor válido para conversão.');
+      return;
+    }
+
+    const rate = 5.12; // Simulated rate
+    if (convertFrom === 'BRL') {
+      setConvertedResult(amt / rate);
+    } else {
+      setConvertedResult(amt * rate);
+    }
+    showSuccess('Conversão simulada com sucesso! ⚡');
+  };
+
   return (
     <div className="space-y-6 text-left">
       {/* AstroPay Premium Hero Section */}
@@ -85,11 +126,11 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-[#142B26] border border-white/10 flex items-center justify-center text-sm font-bold text-[#00F2C9] shadow-inner">
-              JS
+              {initials}
             </div>
             <div>
               <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Conta Premium</span>
-              <h3 className="text-xs font-bold text-white">João Silva</h3>
+              <h3 className="text-xs font-bold text-white">{user.name}</h3>
             </div>
           </div>
           
@@ -221,7 +262,36 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </div>
       </div>
 
-      {/* Chart & Recent Transactions */}
+      {/* Live Exchange Rates Ticker */}
+      <div className="bg-[#0E1E1B] border border-white/5 rounded-3xl p-6">
+        <div className="flex justify-between items-center mb-4">
+          <div>
+            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">Câmbio Comercial</h3>
+            <p className="text-xs text-gray-500">Cotações de moedas globais em tempo real</p>
+          </div>
+          <span className="flex items-center gap-1 text-[10px] font-bold text-[#00F2C9] bg-[#00F2C9]/10 px-2 py-1 rounded-lg">
+            <RefreshCw size={10} className="animate-spin" />
+            Atualizado
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {exchangeRates.map((rate, idx) => (
+            <div key={idx} className="bg-[#05120F] border border-white/5 rounded-2xl p-4 flex flex-col justify-between">
+              <span className="text-[10px] font-bold text-gray-400">{rate.coin}</span>
+              <div className="flex items-baseline justify-between mt-2">
+                <span className="text-sm font-black text-white">{rate.rate}</span>
+                <span className={`text-[9px] font-bold flex items-center gap-0.5 ${rate.up ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {rate.up ? <ArrowUpRight size={10} /> : <TrendingDown size={10} />}
+                  {rate.change}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Interactive Currency Converter & Spending Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Spending Chart */}
         <div className="lg:col-span-2 bg-[#0E1E1B] border border-white/5 rounded-3xl p-6">
@@ -256,40 +326,123 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
         </div>
 
-        {/* Recent Transactions */}
+        {/* Interactive Currency Converter Widget */}
         <div className="bg-[#0E1E1B] border border-white/5 rounded-3xl p-6 flex flex-col justify-between">
           <div>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">Últimas Atividades</h3>
-              <button 
-                onClick={() => setCurrentTab('extrato')}
-                className="text-xs text-[#00F2C9] hover:underline flex items-center gap-0.5"
-              >
-                Ver tudo
-                <ChevronRight size={14} />
-              </button>
-            </div>
+            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Conversor de Moedas</h3>
+            <p className="text-xs text-gray-500 mb-4">Simule conversões instantâneas</p>
 
-            <div className="space-y-3">
-              {recentTransactions.map((tx) => (
-                <div key={tx.id} className="flex items-center justify-between p-2.5 hover:bg-white/5 rounded-2xl transition-colors">
-                  <div className="flex items-center gap-3">
-                    <span className={`p-2 rounded-xl text-xs font-bold ${categoryColors[tx.category] || 'bg-gray-500/10 text-gray-400'}`}>
-                      {tx.category[0]}
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold text-white line-clamp-1">{tx.title}</p>
-                      <p className="text-[10px] text-gray-500">{formatDate(tx.date)}</p>
-                    </div>
-                  </div>
-                  <span className={`text-xs font-bold ${tx.type === 'entrada' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                    {tx.type === 'entrada' ? '+' : '-'} {formatCurrency(tx.amount)}
+            <form onSubmit={handleConvert} className="space-y-4">
+              <div className="flex items-center justify-between bg-[#05120F] border border-white/5 rounded-2xl p-1">
+                <button
+                  type="button"
+                  onClick={() => { setConvertFrom('BRL'); setConvertedResult(null); }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${convertFrom === 'BRL' ? 'bg-[#00F2C9] text-[#05120F]' : 'text-gray-400'}`}
+                >
+                  BRL para USD
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setConvertFrom('USD'); setConvertedResult(null); }}
+                  className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${convertFrom === 'USD' ? 'bg-[#00F2C9] text-[#05120F]' : 'text-gray-400'}`}
+                >
+                  USD para BRL
+                </button>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Valor a converter</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-3 text-xs font-bold text-gray-400">
+                    {convertFrom === 'BRL' ? 'R$' : '$'}
                   </span>
+                  <input
+                    type="number"
+                    value={convertAmount}
+                    onChange={(e) => { setConvertAmount(e.target.value); setConvertedResult(null); }}
+                    placeholder="0,00"
+                    className="w-full pl-10 pr-4 py-2.5 bg-[#05120F] border border-white/5 rounded-xl text-white text-xs focus:outline-none focus:border-[#00F2C9] transition-all"
+                  />
                 </div>
-              ))}
-            </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-2.5 bg-gradient-primary text-[#05120F] font-bold rounded-xl text-xs hover:scale-[1.01] transition-all flex items-center justify-center gap-1.5"
+              >
+                <RefreshCw size={12} />
+                Simular Conversão
+              </button>
+            </form>
           </div>
+
+          {convertedResult !== null && (
+            <div className="mt-4 p-3 bg-[#05120F] border border-[#00F2C9]/20 rounded-2xl text-center animate-fade-in">
+              <p className="text-[10px] text-gray-500 uppercase font-bold">Resultado Estimado</p>
+              <p className="text-base font-black text-[#00F2C9] mt-1">
+                {convertFrom === 'BRL' 
+                  ? `$ ${convertedResult.toFixed(2)}` 
+                  : `R$ ${convertedResult.toFixed(2)}`}
+              </p>
+              <p className="text-[9px] text-gray-600 mt-0.5">Taxa comercial: 1 USD = 5.12 BRL</p>
+            </div>
+          )}
         </div>
+      </div>
+
+      {/* Recent Activities with Premium Empty State */}
+      <div className="bg-[#0E1E1B] border border-white/5 rounded-3xl p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">Últimas Atividades</h3>
+          {recentTransactions.length > 0 && (
+            <button 
+              onClick={() => setCurrentTab('extrato')}
+              className="text-xs text-[#00F2C9] hover:underline flex items-center gap-0.5"
+            >
+              Ver tudo
+              <ChevronRight size={14} />
+            </button>
+          )}
+        </div>
+
+        {recentTransactions.length > 0 ? (
+          <div className="space-y-3">
+            {recentTransactions.map((tx) => (
+              <div key={tx.id} className="flex items-center justify-between p-2.5 hover:bg-white/5 rounded-2xl transition-colors">
+                <div className="flex items-center gap-3">
+                  <span className={`p-2 rounded-xl text-xs font-bold ${categoryColors[tx.category] || 'bg-gray-500/10 text-gray-400'}`}>
+                    {tx.category[0]}
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold text-white line-clamp-1">{tx.title}</p>
+                    <p className="text-[10px] text-gray-500">{formatDate(tx.date)}</p>
+                  </div>
+                </div>
+                <span className={`text-xs font-bold ${tx.type === 'entrada' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {tx.type === 'entrada' ? '+' : '-'} {formatCurrency(tx.amount)}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="py-8 text-center flex flex-col items-center justify-center space-y-3">
+            <div className="p-4 bg-[#142B26] text-[#00F2C9] rounded-full">
+              <Wallet size={24} />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-white">Nenhuma atividade recente</p>
+              <p className="text-[10px] text-gray-500 mt-1 max-w-xs mx-auto">
+                Adicione saldo ou faça uma transferência para começar a movimentar sua conta global AstroPay.
+              </p>
+            </div>
+            <button
+              onClick={() => onQuickAction('depositar')}
+              className="px-4 py-2 bg-[#00F2C9] text-[#05120F] font-bold rounded-xl text-xs hover:scale-105 transition-all"
+            >
+              Adicionar Saldo
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
